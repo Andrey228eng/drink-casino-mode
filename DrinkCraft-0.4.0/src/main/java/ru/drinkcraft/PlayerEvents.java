@@ -27,7 +27,7 @@ public class PlayerEvents {
     static void drink(EntityPlayer p,Catalog.Drink d,int quality){
         NBTTagCompound n=data(p);int before=drunk(p),after=Math.min(100,before+d.alcohol+(quality==0?8:0));long now=p.world.getTotalWorldTime();
         boolean mixed=before>=25&&n.hasKey("lastGroup")&&n.getInteger("lastGroup")!=d.group&&now-n.getLong("lastSip")>=0&&now-n.getLong("lastSip")<160;
-        n.setLong("lastSip",now);n.setInteger("lastGroup",d.group);n.setInteger("drunk",after);ModSounds.world(p,0,.8f);
+        n.setInteger("habitDrinks",Math.min(PartyRules.HABIT_DRINKS,n.getInteger("habitDrinks")+1));n.setInteger("drySeconds",0);n.setLong("lastSip",now);n.setInteger("lastGroup",d.group);n.setInteger("drunk",after);ModSounds.world(p,0,.8f);
         if(!has(p,d.id)){n.setBoolean("d"+d.id,true);msg(p,"Новый напиток: §e"+d.ru+" §7("+count(p)+"/80)");}
         if(quality==4)n.setBoolean("legendary",true);
         Potion effect=d.potion();if(effect!=null&&quality>0){int duration=d.seconds*20*(70+quality*20)/100;PotionEffect old=p.getActivePotionEffect(effect);if(old==null||old.getAmplifier()<=d.amp)p.addPotionEffect(new PotionEffect(effect,duration,d.amp));}
@@ -57,10 +57,17 @@ public class PlayerEvents {
     @SubscribeEvent public void onLogin(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e){CocktailRecipes.unlock(e.player);if(!data(e.player).getBoolean("bookGranted")||data(e.player).getBoolean("bookPending"))ensureBook(e.player);Achievements.check(e.player);}
     @SubscribeEvent public void onRespawn(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent e){ensureBook(e.player);Achievements.check(e.player);}
     @SubscribeEvent public void protectBook(PlayerDropsEvent e){if(e.getEntityPlayer().world.isRemote)return;Iterator<EntityItem> drops=e.getDrops().iterator();while(drops.hasNext()){EntityItem item=drops.next();if(item.getItem().getItem()==DrinkCraft.BOOK){drops.remove();data(e.getEntityPlayer()).setBoolean("bookPending",true);}}}
-    @SubscribeEvent public void clone(PlayerEvent.Clone e){NBTTagCompound previous=data(e.getOriginal());NBTTagCompound current=data(e.getEntityPlayer());current.merge(previous.copy());if(e.isWasDeath()){current.setInteger("drunk",0);current.setInteger("fxCooldown",0);current.setInteger("retchCooldown",0);}}
-    @SubscribeEvent public void tick(TickEvent.PlayerTickEvent e){if(e.phase!=TickEvent.Phase.END||e.player.world.isRemote)return;EntityPlayer p=e.player;NBTTagCompound n=data(p);if(p.ticksExisted%20!=0||!p.isEntityAlive())return;if(n.getBoolean("bookPending"))ensureBook(p);int v=drunk(p);int cooldown=Math.max(0,n.getInteger("fxCooldown")-1);n.setInteger("fxCooldown",cooldown);n.setInteger("retchCooldown",Math.max(0,n.getInteger("retchCooldown")-1));
+    @SubscribeEvent public void clone(PlayerEvent.Clone e){NBTTagCompound previous=data(e.getOriginal());NBTTagCompound current=data(e.getEntityPlayer());current.merge(previous.copy());if(e.isWasDeath()){current.setInteger("drunk",0);current.setInteger("fxCooldown",0);current.setInteger("retchCooldown",0);current.setInteger("drySeconds",0);current.setInteger("smokeCooldown",0);}}
+    @SubscribeEvent public void tick(TickEvent.PlayerTickEvent e){if(e.phase!=TickEvent.Phase.END||e.player.world.isRemote)return;EntityPlayer p=e.player;NBTTagCompound n=data(p);if(n.getInteger("smokeCooldown")>0)n.setInteger("smokeCooldown",n.getInteger("smokeCooldown")-1);if(p.ticksExisted%20!=0||!p.isEntityAlive())return;if(n.getBoolean("bookPending"))ensureBook(p);int v=drunk(p);int cooldown=Math.max(0,n.getInteger("fxCooldown")-1);n.setInteger("fxCooldown",cooldown);n.setInteger("retchCooldown",Math.max(0,n.getInteger("retchCooldown")-1));
         if(v>0){if(p.ticksExisted%100==0){n.setInteger("drunk",Math.max(0,v-3));p.sendStatusMessage(new TextComponentString("§eОпьянение: "+drunk(p)+"%"),true);}if(v>=60)p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS,45,0));}
         if(v>=IntoxicationRules.COMEDY_LEVEL&&cooldown==0){int phase=n.getInteger("fxPhase");n.setInteger("fxPhase",(phase+1)%12);if(v>=IntoxicationRules.VISION_LEVEL&&(phase%2==0||!n.getBoolean("hallucinated")))vision(p,IntoxicationRules.visionType(p.getRNG().nextInt()),true);else{joke(p,Math.floorMod(phase,3));n.setInteger("fxCooldown",IntoxicationRules.interval(v,p.getRNG().nextInt()));}}
+        // These counters advance only while the player is alive and online.
+        if(!p.isSpectator()&&!p.capabilities.isCreativeMode){
+            int dry=Math.min(PartyRules.DRY_SECONDS*2,n.getInteger("drySeconds")+1);n.setInteger("drySeconds",dry);if(dry>=PartyRules.DRY_SECONDS*2&&drunk(p)==0)n.setInteger("habitDrinks",0);
+            int dizzy=Math.max(0,n.getInteger("dizzyCooldown")-1);n.setInteger("dizzyCooldown",dizzy);
+            if(PartyRules.dizzy(n.getInteger("habitDrinks"),dry,drunk(p))&&dizzy==0){p.addPotionEffect(new PotionEffect(MobEffects.NAUSEA,100,0));n.setInteger("dizzyCooldown",60);p.sendStatusMessage(new TextComponentString("§7У персонажа закружилась голова…"),true);}
+            if(p.ticksExisted%300==0)StreetMobs.maybeSquirrel(p);
+        }
         Equipment.tick(p);Achievements.check(p);
     }
 }

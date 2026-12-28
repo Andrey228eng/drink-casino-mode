@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "side": "drinkcraft:blocks/trash_bin_side",
+    "bottom": "drinkcraft:blocks/trash_bin_side",
+    "top": "drinkcraft:blocks/trash_bin_full"
+  }
+}

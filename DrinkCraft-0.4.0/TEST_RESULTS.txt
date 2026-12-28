@@ -1,10 +1,8 @@
-DrinkCraft & Casino 0.5.0 — village/brewing/outfit branch verification
+DrinkCraft & Casino 0.6.0 — world, mobs, casino and visual effects
 Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
-
-PASS — compiled all Java sources using JDK 8 and mapped Forge 1.12.2 API.
-PASS — existing CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck and GearRulesCheck.
-PASS — VillageRecipesCheck: 80 zero-limit and 20 one-limit rolls; 25% additional treasury variant; combined house/basement bounding box in all four orientations; all 33 cocktails have unique unordered base/flavor/seal choices and non-cyclic parent dependencies. The vodka/blueberry/sugar example is available.
-PASS — validate_assets.py: drink/gear/armor resources, both locales, 16 remaining resource recipes; no JSON recipe outputs a brewing machine.
-PASS — original outfit item icons visually inspected; wearable textures contain separate transparent skin areas.
-PASS — checked Forge's 1.12.2 village weight list implementation: weights with villagePiecesLimit == 0 are discarded; positive limit 1 governs the shared component class.
-NOT TESTED — full Minecraft client/server startup and real-world generation, actual appearance and rotations in every village biome and chunk boundary, recipe book UI or live shapeless crafting, wearable armor in game, multiplayer. The generation gate is 80% guaranteed omission, not a promise of 20% actual placement; eligible villages may lack a valid lot. New village generation does not replace existing houses. Standalone Overworld cellars are removed; the cellar shell, trapdoor, ladder, spawner and loot require live in-game verification. No full Gradle build for this revision.
+PASS — all Java source files compiled with JDK 8 and mapped Forge API.
+PASS — CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck, GearRulesCheck, VillageRecipesCheck.
+PASS — PartyRulesCheck: squirrel chance zero at <=50 and increasing from 10% at 51 to 50% at 100; 100 tick shared cooldown; 20/30/40s roll durations, habit gate, exchange and casino grid (193/400 candidates; at most one per region).
+PASS — validate_assets.py: original existing assets, all new JSON/models/textures, both localizations, eight crop stages, three distinct shapeless recipes, no machine crafting recipes.
+PASS — JAR packaged from Java 8 class files and exact resource tree; mapped via SpecialSource MCP->SRG, ZIP integrity checked.
+NOT TESTED — full Gradle build, dedicated server/client boot, actual rendering/hand animation and inversion, real-world structure placement, mob AI/damage, trading UI and chest loot in a live Minecraft world. Live verification with Forge 1.12.2 is required before use in an important save; see README_RU.md test steps. Casino frequency is the 50% grid candidate gate, not a guaranteed placement; terrain can lower real frequency. Old generated structures and unpacked chests are not migrated.

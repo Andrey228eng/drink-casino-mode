@@ -15,7 +15,7 @@ import net.minecraft.util.ResourceLocation;
 public class CasinoGui extends GuiContainer {
     private static final int GOLD=0xffd5b375,CREAM=0xfff4e3ba,MUTED=0xff9aafa7,FELT=0xff183c32,RED=0xff963b45,BLACK=0xff252b36,GREEN=0xff265844;
     private static final String[] GAMES={"Игровой автомат","Европейская рулетка","Блэкджек","Колесо удачи"};
-    private static final String[] MATERIALS={"Железо","Золото","Изумруды","Алмазы"};
+    private static final String[] MATERIALS={"Железо","Золото","Изумруды","Алмазы","Фишки"};
     private static final String[] SYMBOLS={"Алмаз","Изумруд","Золото","Редстоун","Лазурит","Звезда"};
     private static final ItemStack[] ICONS={new ItemStack(Items.DIAMOND),new ItemStack(Items.EMERALD),new ItemStack(Items.GOLD_INGOT),new ItemStack(Items.REDSTONE),new ItemStack(Items.DYE,1,4),new ItemStack(Items.NETHER_STAR)};
     private static final int[] WHEEL_ORDER={0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26};
@@ -44,7 +44,7 @@ public class CasinoGui extends GuiContainer {
     @Override protected void actionPerformed(GuiButton b)throws IOException{if(mc.playerController!=null)mc.playerController.sendEnchantPacket(menu.windowId,b.id);}
     private boolean spinning(){return menu.kind!=2&&System.currentTimeMillis()<spinUntil;}
     @Override public void updateScreen(){super.updateScreen();int[] f=menu.fields;if(f[14]!=seenSerial){if(f[14]!=0||seenSerial!=0)spinUntil=System.currentTimeMillis()+900;seenSerial=f[14];}boolean ready=f[3]!=1&&f[10]==0&&!spinning();int type=f[2],anchor=f[11];
-        for(GuiButton raw:buttonList){FeltButton b=(FeltButton)raw;int id=b.id;b.selected=false;b.winning=false;b.enabled=ready;if(id==0)b.displayString=MATERIALS[Math.max(0,Math.min(3,f[0]))];if(id==1||id==7)b.enabled&=f[1]>1;if(id==2||id==8||id==4)b.enabled&=f[1]<64;if(id==3)b.enabled&=f[8]>=f[1]&&(menu.kind!=1||RouletteRules.valid(type,anchor));if(id==5||id==6)b.enabled=f[3]==1&&f[10]==0;
+        for(GuiButton raw:buttonList){FeltButton b=(FeltButton)raw;int id=b.id;b.selected=false;b.winning=false;b.enabled=ready;if(id==0)b.displayString=MATERIALS[Math.max(0,Math.min(MATERIALS.length-1,f[0]))];if(id==1||id==7)b.enabled&=f[1]>1;if(id==2||id==8||id==4)b.enabled&=f[1]<64;if(id==3)b.enabled&=f[8]>=f[1]&&(menu.kind!=1||RouletteRules.valid(type,anchor));if(id==5||id==6)b.enabled=f[3]==1&&f[10]==0;
             if(menu.kind==1){if(id>=20&&id<=56){int n=id-20;b.selected=RouletteRules.covers(type,anchor,n);b.winning=spinning()?n==WHEEL_ORDER[(int)(System.currentTimeMillis()/65%37)]:f[3]==2&&f[4]==n;b.enabled&=type>8||RouletteRules.valid(type,n);}if(id>=70&&id<=81)b.selected=type==id-70+9;if(id>=10&&id<=18)b.selected=type==id-10;}
         }
     }

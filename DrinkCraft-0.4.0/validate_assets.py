@@ -17,7 +17,11 @@ for p in (root/'recipes').glob('*.json'):
  if 'pattern' in d: assert set(''.join(d['pattern']).replace(' ',''))==set(d['key'])
  if out['item']=='drinkcraft:ingredient':assert 0<=out['data']<16
 for p in (root/'blockstates').glob('*.json'):
- assert (root/f'models/block/{p.stem}.json').exists();assert (root/f'textures/blocks/{p.stem}.png').exists()
+ for variant in json.loads(p.read_text())['variants'].values():
+  for v in variant if isinstance(variant,list) else [variant]:
+   model=v['model'].split(':')[-1];assert (root/f'models/block/{model}.json').exists(),model
+   for texture in json.loads((root/f'models/block/{model}.json').read_text()).get('textures',{}).values():
+    if texture.startswith('drinkcraft:'):assert (root/('textures/'+texture.split(':')[1]+'.png')).exists(),texture
 # Enumerate the three static chance games to catch positive expected item generation.
 from itertools import product
 slots=sum(5 if a==b==c else 2 if a==b or a==c or b==c else 0 for a,b,c in product(range(6),repeat=3))/216
@@ -29,7 +33,7 @@ for name in ["slots","roulette","blackjack","wheel"]:
 assert (root/"textures/gui/wheel.png").exists()
 wheel=sum(3 if a==9 else 2 if a>=7 else 1 if a>=5 else 0 for a in range(10))/10
 assert slots<=1 and roulette<=1 and wheel<=1
-print(f'OK: 80 drink assets, 16 ingredient assets, 8 block assets, {len(list((root/"recipes").glob("*.json")))} craft recipes, both localization files and JSON models. Expected gross item payout: slots={slots:.3f}, roulette={roulette}, wheel={wheel:.3f}.')
+print(f'OK: 80 drink assets, 16 ingredient assets, block assets, {len(list((root/"recipes").glob("*.json")))} craft recipes, both localization files and JSON models. Expected gross item payout: slots={slots:.3f}, roulette={roulette}, wheel={wheel:.3f}.')
 for i in range(11):
  assert (root/f'textures/items/reward_{i}.png').is_file()
  assert (root/f'models/item/reward_{i}.json').is_file()
@@ -61,3 +65,17 @@ for n in no_craft:assert not (root/f'recipes/{n}.json').exists()
 for n in ('legend_helmet','legend_chestplate','legend_leggings','legend_boots'):
  assert (root/f'textures/items/{n}.png').is_file()
 print('OK: no brewing machine crafting recipes; original item/model IDs preserved.')
+
+# 0.6.0 additions: model paths, multilingual IDs, crop variants and distinct effects.
+for n in ('casino_chip','scrap','dream_leaf','dream_seed','broken_bottle','cigarette_violet','cigarette_green','cigarette_red','cigarette_visual','dream_roll_0','dream_roll_1','dream_roll_2'):
+ assert (root/f'models/item/{n}.json').exists()
+ with Image.open(root/f'textures/items/{n}.png') as im:assert im.size==(32,32) and im.getbbox()
+for i in range(3):
+ r=json.loads((root/f'recipes/dream_roll_{i}.json').read_text());assert r['result']['data']==i and sum(x['item']=='drinkcraft:dream_leaf' for x in r['ingredients'])==i+1
+for i in range(8):assert (root/f'textures/blocks/dream_bush_{i}.png').exists()
+for n in ('drunk','squirrel','collector','dealer','dream_butterfly'):
+ with Image.open(root/f'textures/entity/{n}.png') as im:assert im.getbbox()
+for locale in ('ru_ru','en_us'):
+ lang=(root/f'lang/{locale}.lang').read_text();assert all(f'entity.drinkcraft.{n}.name=' in lang for n in ('drunk','squirrel','collector','dealer'));assert 'item.drinkcraft.casino_chip.name=' in lang
+assert (root/'textures/models/armor/flat_cap.png').exists()
+print('OK: new items, eight crop stages, three distinct roll recipes, trash bins, cap and five original creature textures.')

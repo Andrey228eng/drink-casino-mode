@@ -11,13 +11,17 @@ import net.minecraftforge.fml.relauncher.Side;
 @Mod.EventBusSubscriber(modid=DrinkCraft.ID,value=Side.CLIENT)
 public class ClientProxy extends CommonProxy {
     private final ClientEffects effects=new ClientEffects();
-    @Override public void init(){net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(effects);}
-    @Override public void receiveEffect(int type,int strength){net.minecraft.client.Minecraft.getMinecraft().addScheduledTask(()->effects.receive(type,strength));}
+    private final PartyClient party=new PartyClient();
+    @Override public void init(){net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(effects);net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(party);PartyClient.registerRenderers();}
+    @Override public void receiveEffect(int type,int strength){net.minecraft.client.Minecraft.getMinecraft().addScheduledTask(()->{if(type<=IntoxicationRules.BUBBLES)effects.receive(type,strength);else party.receive(type,strength);});}
     @SubscribeEvent public static void registerModels(ModelRegistryEvent e){
         for(int i=0;i<Catalog.COUNT;i++)model(DrinkCraft.DRINK,i,"drink_"+i);
         for(int i=0;i<Catalog.INGREDIENTS.length;i++)model(DrinkCraft.INGREDIENT,i,"ingredient_"+i);
         for(int i=0;i<Achievements.COUNT;i++)model(DrinkCraft.REWARD,i,"reward_"+i);
         for(Item item:Equipment.ALL)model(item,0,item.getRegistryName().getResourcePath());
+        for(Item item:PartyItems.ALL)if(item!=PartyItems.ROLL)model(item,0,item.getRegistryName().getResourcePath());
+        for(int i=0;i<3;i++)model(PartyItems.ROLL,i,"dream_roll_"+i);
+        model(Item.getItemFromBlock(PartyItems.BIN),0,"trash_bin");
         model(DrinkCraft.BOOK,0,"collection");model(DrinkCraft.TROPHY,0,"trophy");
         for(int i=0;i<4;i++){model(Item.getItemFromBlock(DrinkCraft.MACHINES[i]),0,DrinkCraft.STATIONS[i]);model(Item.getItemFromBlock(DrinkCraft.CASINOS[i]),0,DrinkCraft.GAMES[i]);}
     }

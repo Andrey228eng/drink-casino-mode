@@ -151,7 +151,7 @@ public final class VillageWorkshop extends StructureVillagePieces.Village {
         BlockPos cellarChest=at(2,bottom,-3);
         if(!cellarLootPlaced&&clip.isVecInside(cellarChest)){Structures.loot(w,cellarChest,2,r);cellarLootPlaced=true;}
         BlockPos spawner=at(0,bottom,2);
-        if(!spawnerPlaced&&clip.isVecInside(spawner)){Structures.spawn(w,spawner,vault?"skeleton":"zombie");spawnerPlaced=true;}
+        if(!spawnerPlaced&&clip.isVecInside(spawner)){Structures.spawn(w,spawner,"drinkcraft:drunk");spawnerPlaced=true;}
         if(vault){
             block(w,clip,-1,bottom,3,Blocks.GOLD_BLOCK);
             block(w,clip,1,bottom,3,Blocks.GOLD_BLOCK);

@@ -33,10 +33,10 @@ public final class Menus {
         @Override void refresh(){if(world.isRemote)return;for(int i=0;i<Catalog.COUNT;i++)fields[i]=PlayerEvents.has(player,i)?1:0;fields[80]=PlayerEvents.count(player);fields[81]=PlayerEvents.drunk(player);fields[82]=PlayerEvents.data(player).getBoolean("vomited")?1:0;for(int i=0;i<Achievements.COUNT;i++)fields[83+i]=Achievements.state(player,i);}
     }
     public static class Casino extends Base {
-        static final Item[] STAKE_ITEMS={Items.IRON_INGOT,Items.GOLD_INGOT,Items.EMERALD,Items.DIAMOND};
+        static final Item[] STAKE_ITEMS={Items.IRON_INGOT,Items.GOLD_INGOT,Items.EMERALD,Items.DIAMOND,PartyItems.CHIP};
         static final Random RNG=new java.security.SecureRandom();
         static final int CARD_LIMIT=12, PLAYER_COUNT=15, DEALER_COUNT=16, PLAYER_CARDS=17, DEALER_CARDS=29;
-        int material=0,amount=1,choice=0,anchor=0,round=0,a=0,b=0,c=0,payout=0,escrow=0,escrowMaterial=0,lastAmount=0,roundSerial=0;
+        int material=4,amount=1,choice=0,anchor=0,round=0,a=0,b=0,c=0,payout=0,escrow=0,escrowMaterial=0,lastAmount=0,roundSerial=0;
         long last=-20;
         final ArrayList<Integer> deck=new ArrayList<>(), playerCards=new ArrayList<>(), dealerCards=new ArrayList<>();
         Casino(EntityPlayer p,World w,BlockPos pos,int kind){super(p,w,pos,kind,41);fields[1]=1;}
@@ -59,7 +59,7 @@ public final class Menus {
         @Override public boolean enchantItem(EntityPlayer p,int button){
             if(world.isRemote||!canInteractWith(p)||p.capabilities.isCreativeMode)return false;
             if(round==1){if(kind!=2)return false;if(button==5){ModSounds.personal(p,6,.7f);addPlayer();if(a>21)settle(0);else if(a==21||playerCards.size()>=CARD_LIMIT)stand();}else if(button==6)stand();else return false;detectAndSendChanges();return true;}
-            if(button==0){material=(material+1)%4;}
+            if(button==0){material=(material+1)%STAKE_ITEMS.length;}
             else if(button==1){amount=Math.max(1,amount-1);}
             else if(button==2){amount=Math.min(64,amount+1);}
             else if(button==4){amount=64;}
