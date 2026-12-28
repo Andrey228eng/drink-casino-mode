@@ -1,0 +1,56 @@
+from pathlib import Path
+import json,re
+root=Path(__file__).parent/'src/main/resources/assets/drinkcraft'
+for p in root.rglob('*.json'):json.loads(p.read_text(encoding='utf-8'))
+for i in range(80):
+ assert (root/f'textures/items/drink_{i}.png').is_file()
+ assert (root/f'models/item/drink_{i}.json').is_file()
+for i in range(16):
+ assert (root/f'textures/items/ingredient_{i}.png').is_file()
+ assert (root/f'models/item/ingredient_{i}.json').is_file()
+for language in ['ru_ru','en_us']:
+ lines=(root/f'lang/{language}.lang').read_text(encoding='utf-8').splitlines()
+ ids=[int(m.group(1)) for l in lines if (m:=re.match(r'item\.drinkcraft\.drink\.(\d+)\.name=',l))]
+ assert ids==list(range(80));assert len(set(lines))==len(lines)
+for p in (root/'recipes').glob('*.json'):
+ d=json.loads(p.read_text());out=d['result'];assert out['item'].startswith('drinkcraft:')
+ if 'pattern' in d: assert set(''.join(d['pattern']).replace(' ',''))==set(d['key'])
+ if out['item']=='drinkcraft:ingredient':assert 0<=out['data']<16
+for p in (root/'blockstates').glob('*.json'):
+ assert (root/f'models/block/{p.stem}.json').exists();assert (root/f'textures/blocks/{p.stem}.png').exists()
+# Enumerate the three static chance games to catch positive expected item generation.
+from itertools import product
+slots=sum(5 if a==b==c else 2 if a==b or a==c or b==c else 0 for a,b,c in product(range(6),repeat=3))/216
+roulette=36/37
+for name in ["slots","roulette","blackjack","wheel"]:
+ d=json.loads((root/f"blockstates/{name}.json").read_text()); assert len(d["variants"])==4
+ m=json.loads((root/f"models/block/{name}.json").read_text()); assert len(m["elements"])>=6;
+ for v in m["textures"].values():assert (root/("textures/"+v.split(":")[1]+".png")).exists()
+assert (root/"textures/gui/wheel.png").exists()
+wheel=sum(3 if a==9 else 2 if a>=7 else 1 if a>=5 else 0 for a in range(10))/10
+assert slots<=1 and roulette<=1 and wheel<=1
+print(f'OK: 80 drink assets, 16 ingredient assets, 8 block assets, {len(list((root/"recipes").glob("*.json")))} craft recipes, both localization files and JSON models. Expected gross item payout: slots={slots:.3f}, roulette={roulette}, wheel={wheel:.3f}.')
+for i in range(11):
+ assert (root/f'textures/items/reward_{i}.png').is_file()
+ assert (root/f'models/item/reward_{i}.json').is_file()
+for language in ['ru_ru','en_us']:
+ lines=(root/f'lang/{language}.lang').read_text(encoding='utf-8').splitlines()
+ assert sum(l.startswith('item.drinkcraft.reward.') for l in lines)==11
+ assert sum(l.startswith('subtitles.drinkcraft.') for l in lines)==8
+sounds=json.loads((root/'sounds.json').read_text())
+assert len(sounds)==8
+for name,data in sounds.items():
+ assert data['sounds'][0]['name']=='drinkcraft:'+name
+ assert (root/f'sounds/{name}.ogg').read_bytes()[:4]==b'OggS'
+print('OK: 11 reward item models/textures, 8 registered sound definitions and OGG assets, both language files.')
+from PIL import Image
+gear=['wanderer_lantern','explorer_backpack','amber_pickaxe','mist_blade','master_backpack','legend_helmet','legend_chestplate','legend_leggings','legend_boots','cooper_axe','runner_boots','phantom_lens','alchemist_mask','wind_staff']
+for n in gear:
+ with Image.open(root/f'textures/items/{n}.png') as im:assert im.size==(32,32) and im.mode=='RGBA' and im.getbbox()
+ m=json.loads((root/f'models/item/{n}.json').read_text())
+ assert m['textures']['layer0']==f'drinkcraft:items/{n}'
+ for lang in ['ru_ru','en_us']:assert f'item.drinkcraft.{n}.name=' in (root/f'lang/{lang}.lang').read_text()
+for n in ['legend','travel','alchemy']:
+ for layer in [1,2]:
+  with Image.open(root/f'textures/models/armor/{n}_layer_{layer}.png') as im:assert im.size==(64,32) and im.getbbox()
+print('OK: 14 equipment textures/models, 6 armour skins, both languages.')

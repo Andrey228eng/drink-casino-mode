@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "drinkcraft:roulette"
+    },
+    "facing=east": {
+      "model": "drinkcraft:roulette",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "drinkcraft:roulette",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "drinkcraft:roulette",
+      "y": 270
+    }
+  }
+}

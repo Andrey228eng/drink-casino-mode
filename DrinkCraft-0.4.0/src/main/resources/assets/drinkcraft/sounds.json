@@ -1,0 +1,74 @@
+{
+  "gulp": {
+    "subtitle": "subtitles.drinkcraft.gulp",
+    "sounds": [
+      {
+        "name": "drinkcraft:gulp",
+        "stream": false
+      }
+    ]
+  },
+  "hiccup": {
+    "subtitle": "subtitles.drinkcraft.hiccup",
+    "sounds": [
+      {
+        "name": "drinkcraft:hiccup",
+        "stream": false
+      }
+    ]
+  },
+  "retch": {
+    "subtitle": "subtitles.drinkcraft.retch",
+    "sounds": [
+      {
+        "name": "drinkcraft:retch",
+        "stream": false
+      }
+    ]
+  },
+  "vision": {
+    "subtitle": "subtitles.drinkcraft.vision",
+    "sounds": [
+      {
+        "name": "drinkcraft:vision",
+        "stream": false
+      }
+    ]
+  },
+  "slots": {
+    "subtitle": "subtitles.drinkcraft.slots",
+    "sounds": [
+      {
+        "name": "drinkcraft:slots",
+        "stream": false
+      }
+    ]
+  },
+  "roulette": {
+    "subtitle": "subtitles.drinkcraft.roulette",
+    "sounds": [
+      {
+        "name": "drinkcraft:roulette",
+        "stream": false
+      }
+    ]
+  },
+  "card": {
+    "subtitle": "subtitles.drinkcraft.card",
+    "sounds": [
+      {
+        "name": "drinkcraft:card",
+        "stream": false
+      }
+    ]
+  },
+  "wheel": {
+    "subtitle": "subtitles.drinkcraft.wheel",
+    "sounds": [
+      {
+        "name": "drinkcraft:wheel",
+        "stream": false
+      }
+    ]
+  }
+}

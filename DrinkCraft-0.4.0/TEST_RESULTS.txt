@@ -1,0 +1,13 @@
+DrinkCraft & Casino 0.4.0 — verification results
+Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
+
+PASS — all Java source files compiled with JDK 8 against the actual mapped Forge 1.12.2 API produced during the earlier successful ForgeGradle build.
+PASS — final JAR MCP-to-SRG remapping and ZIP integrity.
+PASS — CatalogCheck: all 80 drink entries and recipe dependencies.
+PASS — RouletteRulesCheck: 635 selections, payouts, bounds.
+PASS — IntoxicationRulesCheck: initial thresholds and repeat intervals.
+PASS — AchievementsCheck: 11 distinct legacy rewards and unlock conditions.
+PASS — GearRulesCheck: two backpack capacities; every hotbar position and slot; swap indexes 0–8 and invalid indexes; single-claim award guards; four free slots needed for complete armor set.
+PASS — validate_assets.py: all existing resources, 14 new item textures/models, 6 armour skin atlases, both language files, 8 sound assets.
+PASS — original equipment icon sheet inspected at enlarged size; Forge LayerArmorBase bytecode checked for namespaced armour material texture path.
+NOT TESTED — full Minecraft client gameplay/rendering, actual backpack item persistence and container synchronization, equip visuals, the abilities in a running world, multiplayer, extended exploit testing and interoperability with other mods. The JAR was compiled and reobfuscated directly using the previously generated ForgeGradle environment; no full Gradle invocation for this revision was run.

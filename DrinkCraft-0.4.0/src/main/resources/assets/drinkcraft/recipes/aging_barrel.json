@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "LFL",
+    "LIL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:log",
+      "data": 0
+    },
+    "F": {
+      "item": "drinkcraft:fermenter"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "drinkcraft:aging_barrel",
+    "count": 1
+  }
+}
