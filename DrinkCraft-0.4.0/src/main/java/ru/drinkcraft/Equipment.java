@@ -102,6 +102,8 @@ public final class Equipment {
     static class GearArmor extends ItemArmor {
         private final int type;
         GearArmor(ArmorMaterial material,EntityEquipmentSlot slot,int type){super(material,0,slot);this.type=type;}
+        @SideOnly(Side.CLIENT) @Override public net.minecraft.client.model.ModelBiped getArmorModel(EntityLivingBase entity,ItemStack stack,EntityEquipmentSlot slot,net.minecraft.client.model.ModelBiped original){if(type!=0||slot!=EntityEquipmentSlot.HEAD)return original;return PartyClient.capModel(original);}
+        @Override public String getArmorTexture(ItemStack stack,net.minecraft.entity.Entity entity,EntityEquipmentSlot slot,String layer){return type==0&&slot==EntityEquipmentSlot.HEAD?"drinkcraft:textures/models/armor/flat_cap.png":null;}
         @Override public boolean getIsRepairable(ItemStack a,ItemStack b){return b.getItem()==Items.PRISMARINE_CRYSTALS||super.getIsRepairable(a,b);}
         @Override public com.google.common.collect.Multimap<String,net.minecraft.entity.ai.attributes.AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot slot){
             com.google.common.collect.Multimap<String,net.minecraft.entity.ai.attributes.AttributeModifier> m=super.getItemAttributeModifiers(slot);

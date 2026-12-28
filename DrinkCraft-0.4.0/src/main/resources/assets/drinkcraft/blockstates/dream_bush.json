@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "drinkcraft:dream_bush_0"
+    },
+    "age=1": {
+      "model": "drinkcraft:dream_bush_1"
+    },
+    "age=2": {
+      "model": "drinkcraft:dream_bush_2"
+    },
+    "age=3": {
+      "model": "drinkcraft:dream_bush_3"
+    },
+    "age=4": {
+      "model": "drinkcraft:dream_bush_4"
+    },
+    "age=5": {
+      "model": "drinkcraft:dream_bush_5"
+    },
+    "age=6": {
+      "model": "drinkcraft:dream_bush_6"
+    },
+    "age=7": {
+      "model": "drinkcraft:dream_bush_7"
+    }
+  }
+}

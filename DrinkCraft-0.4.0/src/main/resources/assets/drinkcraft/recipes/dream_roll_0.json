@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "drinkcraft:dream_leaf"
+    }
+  ],
+  "result": {
+    "item": "drinkcraft:dream_roll",
+    "data": 0,
+    "count": 1
+  }
+}

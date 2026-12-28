@@ -18,6 +18,6 @@ public final class EffectNetwork {
         public void fromBytes(ByteBuf b){kind=b.readUnsignedByte();strength=b.readUnsignedByte();}
     }
     public static class Handler implements IMessageHandler<Packet,IMessage> {
-        @Override public IMessage onMessage(Packet m,MessageContext ctx){if(ctx.side==Side.CLIENT&&m.kind<=IntoxicationRules.BUBBLES)DrinkCraft.PROXY.receiveEffect(m.kind,Math.max(0,Math.min(100,m.strength)));return null;}
+        @Override public IMessage onMessage(Packet m,MessageContext ctx){if(ctx.side==Side.CLIENT&&m.kind<=IntoxicationRules.BUTTERFLIES)DrinkCraft.PROXY.receiveEffect(m.kind,Math.max(0,Math.min(100,m.strength)));return null;}
     }
 }

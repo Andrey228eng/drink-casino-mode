@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "full=false": {
+      "model": "drinkcraft:trash_bin"
+    },
+    "full=true": {
+      "model": "drinkcraft:trash_bin_full"
+    }
+  }
+}
