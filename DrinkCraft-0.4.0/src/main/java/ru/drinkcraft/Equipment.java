@@ -44,7 +44,7 @@ public final class Equipment {
     public static final Item MASK=setup(new GearArmor(ALCHEMY,EntityEquipmentSlot.HEAD,2),"alchemist_mask");
     public static final Item STAFF=setup(new Relic(2),"wind_staff");
     public static final Item[] ALL={LANTERN,BAG,PICKAXE,SWORD,MASTER_BAG,HELMET,CHEST,LEGS,BOOTS,AXE,RUNNER,LENS,MASK,STAFF};
-    public static final String[] NAMES={"Фонарь странника","Рюкзак старателя","Янтарная кирка","Клинок тумана","Рюкзак мастера","Комплект брони легенды (4 части)","Топор бондаря","Сапоги скорохода","Линза миражей","Маска алхимика","Посох ветра"};
+    public static final String[] NAMES={"Фонарь странника","Рюкзак старателя","Янтарная кирка","Клинок тумана","Рюкзак мастера","Комплект дворовой легенды (4 части)","Топор бондаря","Сандалии скорохода","Линза миражей","Маска алхимика","Посох ветра"};
     public static final String[] ABILITIES={"ПКМ: ночное зрение 45 сек","18 дополнительных слотов, ПКМ","Быстрая добыча, +2 опыта с руды","Замедляет монстров; лечение 1 сердца","36 дополнительных слотов, ПКМ","24 брони; полный сет: огнестойкость","ПКМ: спешка II на 12 сек","Скорость +20%, −60% урона от падения","ПКМ: видение в игре, КД 15 сек","Периодически снимает тошноту","ПКМ: отталкивает враждебных мобов"};
     static Item setup(Item item,String name){return item.setRegistryName(DrinkCraft.ID,name).setUnlocalizedName(DrinkCraft.ID+"."+name).setCreativeTab(DrinkCraft.TAB);}
     public static ItemStack[] reward(int id){
@@ -109,7 +109,7 @@ public final class Equipment {
             return m;
         }
         @SideOnly(Side.CLIENT) @Override public void addInformation(ItemStack s,World w,List<String> l,ITooltipFlag f){
-            l.add(type==0?"§6Комплект легенды: 4 части → огнестойкость":type==1?"§b+20% к скорости, −60% урона от падения":"§aСнимает тошноту раз в секунду");
+            l.add(type==0?"§6Дворовая легенда: 4 части → огнестойкость":type==1?"§b+20% к скорости, −60% урона от падения":"§aСнимает тошноту раз в секунду");
             l.add("§7Ремонт: кристаллы призмарина");
         }
     }

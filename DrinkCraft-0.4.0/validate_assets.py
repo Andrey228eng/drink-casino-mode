@@ -54,3 +54,10 @@ for n in ['legend','travel','alchemy']:
  for layer in [1,2]:
   with Image.open(root/f'textures/models/armor/{n}_layer_{layer}.png') as im:assert im.size==(64,32) and im.getbbox()
 print('OK: 14 equipment textures/models, 6 armour skins, both languages.')
+no_craft={'fermenter','distiller','aging_barrel','mixing_station'}
+for p in (root/'recipes').glob('*.json'):
+ assert json.loads(p.read_text())['result']['item'].split(':')[-1] not in no_craft, p
+for n in no_craft:assert not (root/f'recipes/{n}.json').exists()
+for n in ('legend_helmet','legend_chestplate','legend_leggings','legend_boots'):
+ assert (root/f'textures/items/{n}.png').is_file()
+print('OK: no brewing machine crafting recipes; original item/model IDs preserved.')

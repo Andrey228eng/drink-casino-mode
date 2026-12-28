@@ -76,10 +76,6 @@ for lang,nms,ingredients,bs in [('ru_ru',names,ing,br),('en_us',ens,ie,be)]:
 def ingitem(item,data=None):return {'item':item,**({'data':data} if data is not None else {})}
 def recipe(name,pattern,key,result,count=1,data=None):js('recipes/'+name+'.json',{'type':'minecraft:crafting_shaped','pattern':pattern,'key':{k:ingitem(*v) if isinstance(v,tuple) else ingitem(v) for k,v in key.items()},'result':{'item':result,'count':count,**({'data':data} if data is not None else {})}})
 D='drinkcraft:';M='minecraft:'
-recipe('fermenter',['PPP','PBP','PPP'],{'P':(M+'planks',0),'B':M+'bucket'},D+'fermenter')
-recipe('distiller',['IGI','IFI','IRI'],{'I':M+'iron_ingot','G':M+'glass','F':M+'furnace','R':M+'redstone'},D+'distiller')
-recipe('aging_barrel',['LLL','LFL','LIL'],{'L':(M+'log',0),'F':D+'fermenter','I':M+'iron_ingot'},D+'aging_barrel')
-recipe('mixing_station',['GIG','PCP','IRI'],{'G':M+'glass','I':M+'iron_ingot','P':(M+'planks',0),'C':M+'crafting_table','R':M+'redstone'},D+'mixing_station')
 recipe('slots',['GRG','IPI','GIG'],{'G':M+'gold_ingot','R':M+'redstone','I':M+'iron_ingot','P':M+'piston'},D+'slots')
 recipe('roulette',['GRG','PCP','IPI'],{'G':M+'gold_ingot','R':M+'redstone','P':(M+'planks',0),'C':M+'compass','I':M+'iron_ingot'},D+'roulette')
 recipe('blackjack',['GPG','PCP','IPI'],{'G':M+'gold_ingot','P':(M+'planks',0),'C':M+'paper','I':M+'iron_ingot'},D+'blackjack')
@@ -88,3 +84,7 @@ recipe('collection',['PGP','PBP',' P '],{'P':M+'paper','G':M+'gold_ingot','B':M+
 for i,item in {0:'wheat',1:'sugar',2:'glowstone_dust',3:'reeds',4:'dye',10:'blaze_powder',11:'ender_pearl',12:'log',13:'packed_ice',14:'golden_carrot',15:'apple'}.items():
  meta={4:4,12:0}.get(i)
  js(f'recipes/ingredient_{i}.json',{'type':'minecraft:crafting_shapeless','ingredients':[ingitem(M+item,meta),ingitem(M+'redstone')],'result':{'item':D+'ingredient','data':i,'count':3 if i<5 else 2}})
+
+# Brewing stations are world loot rather than craftable machines.
+for machine in ("fermenter","distiller","aging_barrel","mixing_station"):
+    (root/"recipes"/(machine+".json")).unlink(missing_ok=True)

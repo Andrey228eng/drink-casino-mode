@@ -47,7 +47,14 @@ public class PlayerEvents {
     private static void vomit(EntityPlayer p){p.addPotionEffect(new PotionEffect(MobEffects.NAUSEA,120,0));p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS,80,1));p.getFoodStats().setFoodLevel(Math.max(0,p.getFoodStats().getFoodLevel()-2));ModSounds.world(p,2,.75f);if(p.world instanceof WorldServer)((WorldServer)p.world).spawnParticle(EnumParticleTypes.SLIME,p.posX,p.posY+1.3,p.posZ,30,.5,.2,.5,.09);msg(p,"§aОй! Персонажа стошнило.");}
     static boolean hasBook(EntityPlayer p){for(ItemStack s:p.inventory.mainInventory)if(s.getItem()==DrinkCraft.BOOK)return true;return p.getHeldItemOffhand().getItem()==DrinkCraft.BOOK;}
     static void ensureBook(EntityPlayer p){if(p.world.isRemote)return;NBTTagCompound n=data(p);if(hasBook(p)){n.setBoolean("bookGranted",true);n.setBoolean("bookPending",false);return;}p.inventory.addItemStackToInventory(new ItemStack(DrinkCraft.BOOK));if(hasBook(p)){p.inventory.markDirty();n.setBoolean("bookGranted",true);n.setBoolean("bookPending",false);msg(p,"Энциклопедия напитков добавлена в инвентарь.");}else n.setBoolean("bookPending",true);}
-    @SubscribeEvent public void onLogin(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e){if(!data(e.player).getBoolean("bookGranted")||data(e.player).getBoolean("bookPending"))ensureBook(e.player);Achievements.check(e.player);}
+    @SubscribeEvent public void onCrafted(net.minecraftforge.fml.common.gameevent.PlayerEvent.ItemCraftedEvent e){
+        if(!e.player.world.isRemote&&e.crafting.getItem()==DrinkCraft.DRINK&&e.crafting.getMetadata()>=0&&e.crafting.getMetadata()<Catalog.COUNT&&Catalog.DRINKS[e.crafting.getMetadata()].machine==3){
+            // A crafted cocktail counts as the mixologist achievement, but doesn't
+            // pretend the player used a fourth machine for the workshops milestone.
+            data(e.player).setBoolean("handMixed",true);Achievements.check(e.player);
+        }
+    }
+    @SubscribeEvent public void onLogin(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent e){CocktailRecipes.unlock(e.player);if(!data(e.player).getBoolean("bookGranted")||data(e.player).getBoolean("bookPending"))ensureBook(e.player);Achievements.check(e.player);}
     @SubscribeEvent public void onRespawn(net.minecraftforge.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent e){ensureBook(e.player);Achievements.check(e.player);}
     @SubscribeEvent public void protectBook(PlayerDropsEvent e){if(e.getEntityPlayer().world.isRemote)return;Iterator<EntityItem> drops=e.getDrops().iterator();while(drops.hasNext()){EntityItem item=drops.next();if(item.getItem().getItem()==DrinkCraft.BOOK){drops.remove();data(e.getEntityPlayer()).setBoolean("bookPending",true);}}}
     @SubscribeEvent public void clone(PlayerEvent.Clone e){NBTTagCompound previous=data(e.getOriginal());NBTTagCompound current=data(e.getEntityPlayer());current.merge(previous.copy());if(e.isWasDeath()){current.setInteger("drunk",0);current.setInteger("fxCooldown",0);current.setInteger("retchCooldown",0);}}

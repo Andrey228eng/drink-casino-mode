@@ -18,10 +18,19 @@ public final class Catalog {
         public final String ru,en;
         Drink(int id,String ru,String en,int machine,int alcohol,int seconds,int effect,int amp,int group,int seal,int parent,int flavor,int ticks,int color){this.id=id;this.ru=ru;this.en=en;this.machine=machine;this.alcohol=alcohol;this.seconds=seconds;this.effect=effect;this.amp=amp;this.group=group;this.seal=seal;this.parent=parent;this.flavor=flavor;this.ticks=ticks;this.color=color;}
         public List<ItemStack> costs(){
-            List<ItemStack> list=new ArrayList<>(); list.add(new ItemStack(Items.GLASS_BOTTLE));
-            if(parent>=0)list.add(new ItemStack(DrinkCraft.DRINK,1,parent));
-            else {list.add(new ItemStack(DrinkCraft.INGREDIENT,2,0));list.add(new ItemStack(DrinkCraft.INGREDIENT,1,2));}
-            list.add(new ItemStack(DrinkCraft.INGREDIENT,1,flavor));
+            List<ItemStack> list=new ArrayList<>();
+            if(machine==3){
+                // Game-item recipe: the base drink supplies the bottle; the
+                // sugar, flavor and optional seal are consumed exactly once.
+                list.add(new ItemStack(DrinkCraft.DRINK,1,parent));
+                list.add(new ItemStack(Items.SUGAR));
+                list.add(new ItemStack(DrinkCraft.INGREDIENT,1,flavor));
+            }else{
+                list.add(new ItemStack(Items.GLASS_BOTTLE));
+                if(parent>=0)list.add(new ItemStack(DrinkCraft.DRINK,1,parent));
+                else {list.add(new ItemStack(DrinkCraft.INGREDIENT,2,0));list.add(new ItemStack(DrinkCraft.INGREDIENT,1,2));}
+                list.add(new ItemStack(DrinkCraft.INGREDIENT,1,flavor));
+            }
             if(seal>=0)list.add(new ItemStack(DrinkCraft.INGREDIENT,1,seal));
             // Merge duplicate entries to prevent partial consumption when one ingredient occurs twice.
             List<ItemStack> merged=new ArrayList<>();for(ItemStack s:list){boolean found=false;for(ItemStack other:merged)if(ItemStack.areItemsEqual(s,other)){other.grow(s.getCount());found=true;break;}if(!found)merged.add(s.copy());}return merged;
