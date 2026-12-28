@@ -122,7 +122,11 @@ final class CasinoBuilding {
             else meta(-6+x,4+y,8,Blocks.STAINED_HARDENED_CLAY,(x+y+8)%3==0?14:(x-y+8)%3==0?4:13);
         }
         // Bar shelves and a separate lounge, leaving the central aisle open.
-        for(int z=-5;z<=-2;z++){plank(10,1,z);if(z==-5||z==-2)block(10,2,z,Blocks.FLOWER_POT);}
+        for(int z=-4;z<=-2;z++){plank(10,1,z);if(z==-2)block(10,2,z,Blocks.FLOWER_POT);}
+        put(CasinoLayout.BAR_COUNTER_X,1,CasinoLayout.BAR_COUNTER_Z,DrinkCraft.BAR_COUNTER.getDefaultState().withProperty(CasinoBarCounter.TARGET,EnumFacing.EAST));
+        // Clear the bartender's standing space, including the carpet.
+        block(CasinoLayout.BARTENDER_X,1,CasinoLayout.BARTENDER_Z,Blocks.AIR);
+        block(CasinoLayout.BARTENDER_X,2,CasinoLayout.BARTENDER_Z,Blocks.AIR);
         block(10,2,-4,Blocks.BREWING_STAND);
         stair(9,1,3,EnumFacing.NORTH);stair(9,1,5,EnumFacing.SOUTH);block(9,1,4,Blocks.DARK_OAK_FENCE);meta(9,2,4,Blocks.WOODEN_SLAB,5);
         // Cashier: each part of the counter opens the real nearby trader.
@@ -137,6 +141,9 @@ final class CasinoBuilding {
         StreetMobs.Dealer dealer=new StreetMobs.Dealer(world);
         dealer.setLocationAndAngles(origin.getX()+CasinoLayout.DEALER_X+.5,origin.getY()+1,origin.getZ()+CasinoLayout.DEALER_Z+.5,180,0);
         world.spawnEntity(dealer);
+        StreetMobs.Bartender bartender=new StreetMobs.Bartender(world);
+        bartender.setLocationAndAngles(origin.getX()+CasinoLayout.BARTENDER_X+.5,origin.getY()+1,origin.getZ()+CasinoLayout.BARTENDER_Z+.5,90,0);
+        world.spawnEntity(bartender);
     }
     private void furniture(int x,int z,CasinoFurniture.Mode mode,EnumFacing target){
         put(x,1,z,DrinkCraft.CASINO_FURNITURE.getDefaultState().withProperty(CasinoFurniture.MODE,mode).withProperty(CasinoFurniture.TARGET,target));

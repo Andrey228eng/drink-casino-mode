@@ -92,3 +92,27 @@ for locale in ('ru_ru','en_us'):
     lang=(root/f'lang/{locale}.lang').read_text()
     assert 'tile.drinkcraft.casino_furniture.name=' in lang and 'message.drinkcraft.cashier_closed=' in lang
 print('OK: 16 interactive casino furniture states and all four models, item and localizations.')
+
+# 0.8.0: original food sprites, cucumber planting, sales counter and bar NPC.
+snacks=('pickled_cucumber','pickled_mushrooms','sprat_sandwich','sandwich','sausage','cheese','shashlik','olivier')
+food_ids=snacks+('cucumber','cucumber_seeds')
+for n in food_ids:
+    with Image.open(root/f'textures/items/{n}.png') as im:assert im.mode=='RGBA' and im.size==(32,32) and im.getbbox()
+    assert json.loads((root/f'models/item/{n}.json').read_text())['textures']['layer0']==f'drinkcraft:items/{n}'
+for n in snacks+('bar_counter',):
+    r=json.loads((root/f'recipes/{n}.json').read_text())
+    assert r['type']=='minecraft:crafting_shapeless' and 1<=len(r['ingredients'])<=9 and r['result']['item']=='drinkcraft:'+n
+    for i in r['ingredients']:
+        assert 'item' in i and (i['item'].startswith('minecraft:') or i['item'].split(':')[-1] in food_ids)
+crop=json.loads((root/'blockstates/cucumber_crop.json').read_text())['variants']
+assert set(crop)=={f'age={i}' for i in range(8)}
+for i in range(8):
+    with Image.open(root/f'textures/blocks/cucumber_crop_{i}.png') as im:assert im.mode=='RGBA' and im.size==(32,32) and im.getbbox()
+with Image.open(root/'textures/entity/bartender.png') as im:assert im.size==(64,64) and im.mode=='RGBA' and im.getbbox()
+assert len(json.loads((root/'blockstates/bar_counter.json').read_text())['variants'])==4
+assert json.loads((root/'models/item/bar_counter.json').read_text())['parent']=='drinkcraft:block/bar_counter'
+for locale in ('ru_ru','en_us'):
+    lang=(root/f'lang/{locale}.lang').read_text()
+    assert all(f'item.drinkcraft.{n}.name=' in lang for n in food_ids)
+    assert all(key in lang for key in ('entity.drinkcraft.bartender.name=','tile.drinkcraft.bar_counter.name=','tile.drinkcraft.cucumber_crop.name=','message.drinkcraft.bar_closed=','tooltip.drinkcraft.snack_hunger='))
+print('OK: 8 snack recipes and food icons, 2 cucumber items, 8 crop stages, bartender and sales-counter models, both locales.')

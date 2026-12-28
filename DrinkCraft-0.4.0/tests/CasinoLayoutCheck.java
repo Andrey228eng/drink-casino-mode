@@ -24,9 +24,12 @@ public final class CasinoLayoutCheck {
         check(Arrays.equals(counts,new int[]{3,1,2,1,1,1}),"games, bar and craft");
         for(int x=CasinoLayout.CASH_MIN_X;x<=CasinoLayout.CASH_MAX_X;x++)reserve(occupied,x,CasinoLayout.CASH_Z);
         reserve(occupied,CasinoLayout.DEALER_X,CasinoLayout.DEALER_Z);
+        reserve(occupied,CasinoLayout.BAR_COUNTER_X,CasinoLayout.BAR_COUNTER_Z);
+        reserve(occupied,CasinoLayout.BARTENDER_X,CasinoLayout.BARTENDER_Z);
+        check(CasinoLayout.BARTENDER_X==CasinoLayout.BAR_COUNTER_X+1&&CasinoLayout.BARTENDER_Z==CasinoLayout.BAR_COUNTER_Z,"bar counter targets bartender");
         for(int row=0;row<5;row++){int count=0;for(int x=-11;x<=11;x++)if(CasinoLayout.signPixel(x,row))count++;check(count>=8,"readable illuminated sign");}
         check(!CasinoLayout.signPixel(12,0)&&!CasinoLayout.signPixel(0,5),"sign bounds");
-        System.out.println("OK: 25x21 lot, four chunks, population masks, nine stations, all wings, cashier, unobstructed aisle, sign.");
+        System.out.println("OK: 25x21 lot, four chunks, population masks, nine stations, all wings, cashier, bartender, unobstructed aisle, sign.");
     }
     private static void reserve(Set<String> occupied,int x,int z){check(CasinoLayout.inHall(x,z),"inside hall");check(!CasinoLayout.aisle(x,z),"aisle clear");check(occupied.add(x+","+z),"no overlap");}
 }

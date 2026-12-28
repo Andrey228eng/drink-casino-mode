@@ -18,6 +18,8 @@ public class ClientProxy extends CommonProxy {
         for(int i=0;i<Catalog.COUNT;i++)model(DrinkCraft.DRINK,i,"drink_"+i);
         for(int i=0;i<Catalog.INGREDIENTS.length;i++)model(DrinkCraft.INGREDIENT,i,"ingredient_"+i);
         for(int i=0;i<Achievements.COUNT;i++)model(DrinkCraft.REWARD,i,"reward_"+i);
+        for(Item item:SnackItems.ALL)model(item,0,item.getRegistryName().getResourcePath());
+        model(Item.getItemFromBlock(DrinkCraft.BAR_COUNTER),0,"bar_counter");
         for(Item item:Equipment.ALL)model(item,0,item.getRegistryName().getResourcePath());
         for(Item item:PartyItems.ALL)if(item!=PartyItems.ROLL)model(item,0,item.getRegistryName().getResourcePath());
         for(int i=0;i<3;i++)model(PartyItems.ROLL,i,"dream_roll_"+i);

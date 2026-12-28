@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "drinkcraft:sausage"
+    },
+    {
+      "item": "drinkcraft:cheese"
+    }
+  ],
+  "result": {
+    "item": "drinkcraft:sandwich",
+    "count": 1
+  }
+}

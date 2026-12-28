@@ -6,6 +6,7 @@ public final class CasinoLayout {
     public static final int HALF_X=12, HALF_Z=10, WALL_X=11, FRONT=-7, BACK=9, TOP=15;
     public static final int SLOT=0, ROULETTE=1, BLACKJACK=2, WHEEL=3, BAR=4, CRAFT=5;
     public static final int DEALER_X=6, DEALER_Z=7, CASH_Z=6, CASH_MIN_X=5, CASH_MAX_X=7;
+    public static final int BAR_COUNTER_X=9,BAR_COUNTER_Z=-5,BARTENDER_X=10,BARTENDER_Z=-5;
     public static final int NORTH=0,EAST=1,SOUTH=2,WEST=3;
     public static final class Station {
         public final int kind,x,z,face,wingAxis;
