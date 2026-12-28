@@ -1,7 +1,8 @@
-DrinkCraft & Casino 0.7.0 — grand interactive casino
+DrinkCraft & Casino 0.7.1 — doubled casino candidate frequency
 Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
 PASS — all Java source files compiled with JDK 8 and mapped Forge API.
 PASS — CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck, GearRulesCheck, VillageRecipesCheck, PartyRulesCheck.
+PASS — PartyRulesCheck: one candidate per 32x32 region, verified across 1,200 regions over three seeds; old 50% gate comparison, unchanged candidate coordinates.
 PASS — CasinoLayoutCheck: four-chunk bounds, population mask, signed coordinates, all nine actual station positions and adjacent wings, cash desk and dealer, unobstructed center aisle, illuminated sign bounds.
 PASS — CasinoStateCheck: NBT save/load roundtrip preserves partial/ready and terminal generation states; no reactivation after completion/rejection.
 PASS — validate_assets.py: all existing assets and new 16 furniture blockstate variants, models, textures and localizations.
