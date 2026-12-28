@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "target=north": {
+      "model": "drinkcraft:bar_counter",
+      "y": 0
+    },
+    "target=east": {
+      "model": "drinkcraft:bar_counter",
+      "y": 90
+    },
+    "target=south": {
+      "model": "drinkcraft:bar_counter",
+      "y": 180
+    },
+    "target=west": {
+      "model": "drinkcraft:bar_counter",
+      "y": 270
+    }
+  }
+}

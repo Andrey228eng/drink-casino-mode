@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "drinkcraft:cucumber"
+    },
+    {
+      "item": "drinkcraft:cucumber"
+    },
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "item": "drinkcraft:pickled_cucumber",
+    "count": 2
+  }
+}

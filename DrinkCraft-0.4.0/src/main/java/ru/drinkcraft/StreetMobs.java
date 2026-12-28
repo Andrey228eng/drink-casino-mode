@@ -7,6 +7,7 @@ import net.minecraft.entity.monster.*;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
@@ -25,6 +26,7 @@ public final class StreetMobs {
         r.register(EntityEntryBuilder.create().entity(Squirrel.class).factory(Squirrel::new).id(id("squirrel"),1).name("drinkcraft.squirrel").tracker(48,2,true).egg(0xb76a34,0xf1d2a7).build());
         r.register(EntityEntryBuilder.create().entity(Collector.class).factory(Collector::new).id(id("collector"),2).name("drinkcraft.collector").tracker(64,3,true).egg(0x566149,0xbbbb9f).build());
         r.register(EntityEntryBuilder.create().entity(Dealer.class).factory(Dealer::new).id(id("dealer"),3).name("drinkcraft.dealer").tracker(64,3,true).egg(0x26312c,0xbd9c5e).build());
+        r.register(EntityEntryBuilder.create().entity(Bartender.class).factory(Bartender::new).id(id("bartender"),4).name("drinkcraft.bartender").tracker(64,3,true).egg(0x3c2731,0xe7d7b6).build());
     }
     static ResourceLocation id(String s){return new ResourceLocation(DrinkCraft.ID,s);}
     public static class Drunk extends EntityZombie {
@@ -54,18 +56,41 @@ public final class StreetMobs {
         for(int i=0;i<12;i++){double angle=p.getRNG().nextDouble()*Math.PI*2;int dist=4+p.getRNG().nextInt(4);BlockPos foot=new BlockPos(p.posX+Math.cos(angle)*dist,p.posY,p.posZ+Math.sin(angle)*dist);for(int dy=-1;dy<=1;dy++){BlockPos at=foot.add(0,dy,0);if(!p.world.isBlockLoaded(at)||!p.world.getBlockState(at.down()).isSideSolid(p.world,at.down(),EnumFacing.UP)||!p.world.isAirBlock(at)||!p.world.isAirBlock(at.up()))continue;Squirrel s=new Squirrel(p.world);s.setPosition(at.getX()+.5,at.getY(),at.getZ()+.5);if(!p.world.getCollisionBoxes(s,s.getEntityBoundingBox()).isEmpty()||!p.world.checkNoEntityCollision(s.getEntityBoundingBox(),s))continue;s.target(p);if(p.world.spawnEntity(s)){PlayerEvents.msg(p,"Белка! Она не отстаёт…");return;}}}
     }
     public static abstract class Trader extends EntityVillager {
+        enum Role { COLLECTOR, DEALER, BARTENDER }
         private MerchantRecipeList offers;
-        private final boolean dealer;
-        Trader(World w,boolean dealer){super(w);this.dealer=dealer;setNoAI(true);enablePersistence();}
-        private void offer(MerchantRecipeList list,ItemStack buy,ItemStack sell){list.add(new MerchantRecipe(buy,ItemStack.EMPTY,sell,0,Integer.MAX_VALUE));}
+        private final Role role;
+        Trader(World w,Role role){super(w);this.role=role;setNoAI(true);enablePersistence();}
+        private static void offer(MerchantRecipeList list,ItemStack buy,ItemStack sell){list.add(new MerchantRecipe(buy,ItemStack.EMPTY,sell,0,Integer.MAX_VALUE));}
+        private static ItemStack chips(int count){return new ItemStack(PartyItems.CHIP,count);}
         @Override public boolean processInteract(EntityPlayer p,EnumHand hand){if(hand!=EnumHand.MAIN_HAND||p.isSneaking()||!isEntityAlive()||isChild())return false;if(!world.isRemote&&getCustomer()==null){setCustomer(p);p.displayVillagerTradeGui(this);}return true;}
-        @Override public MerchantRecipeList getRecipes(EntityPlayer p){if(offers==null){offers=new MerchantRecipeList();if(dealer){net.minecraft.item.Item[] resources={Items.IRON_INGOT,Items.GOLD_INGOT,Items.EMERALD,Items.DIAMOND};for(int i=0;i<resources.length;i++)offer(offers,new ItemStack(PartyItems.CHIP,PartyRules.EXCHANGE[i]),new ItemStack(resources[i]));}else{offer(offers,new ItemStack(PartyItems.SCRAP,2),new ItemStack(PartyItems.CHIP,1));offer(offers,new ItemStack(Items.ROTTEN_FLESH,8),new ItemStack(PartyItems.CHIP));offer(offers,new ItemStack(Items.BONE,8),new ItemStack(PartyItems.CHIP));offer(offers,new ItemStack(Items.BOWL,6),new ItemStack(PartyItems.CHIP));}}return offers;}
+        @Override public MerchantRecipeList getRecipes(EntityPlayer p){
+            if(offers!=null)return offers;
+            offers=new MerchantRecipeList();
+            if(role==Role.DEALER){
+                net.minecraft.item.Item[] resources={Items.IRON_INGOT,Items.GOLD_INGOT,Items.EMERALD,Items.DIAMOND};
+                for(int i=0;i<resources.length;i++){
+                    offer(offers,chips(PartyRules.EXCHANGE[i]),new ItemStack(resources[i]));
+                    offer(offers,new ItemStack(resources[i]),chips(CasinoTradeRules.RESOURCE_BUYBACK[i]));
+                }
+                net.minecraft.block.Block[] ores={Blocks.IRON_ORE,Blocks.GOLD_ORE,Blocks.EMERALD_ORE,Blocks.DIAMOND_ORE,Blocks.COAL_ORE,Blocks.REDSTONE_ORE,Blocks.LAPIS_ORE,Blocks.QUARTZ_ORE};
+                for(int i=0;i<ores.length;i++)offer(offers,new ItemStack(ores[i]),chips(CasinoTradeRules.ORE_BUYBACK[i]));
+                ItemStack[] extra={new ItemStack(Items.COAL,CasinoTradeRules.EXTRA_COUNT[0],0),new ItemStack(Items.REDSTONE,CasinoTradeRules.EXTRA_COUNT[1]),new ItemStack(Items.DYE,CasinoTradeRules.EXTRA_COUNT[2],4),new ItemStack(Items.QUARTZ,CasinoTradeRules.EXTRA_COUNT[3])};
+                for(int i=0;i<extra.length;i++)offer(offers,extra[i],chips(CasinoTradeRules.EXTRA_CHIPS[i]));
+            }else if(role==Role.BARTENDER){
+                for(int i=0;i<CasinoTradeRules.BAR_DRINK_IDS.length;i++)offer(offers,chips(CasinoTradeRules.BAR_DRINK_PRICE[i]),DrinkItem.make(CasinoTradeRules.BAR_DRINK_IDS[i],1));
+                for(int i=0;i<SnackItems.SNACKS.length;i++)offer(offers,chips(SnackRules.CHIP_PRICE[i]),new ItemStack(SnackItems.SNACKS[i]));
+            }else{
+                offer(offers,new ItemStack(PartyItems.SCRAP,2),chips(1));offer(offers,new ItemStack(Items.ROTTEN_FLESH,8),chips(1));offer(offers,new ItemStack(Items.BONE,8),chips(1));offer(offers,new ItemStack(Items.BOWL,6),chips(1));
+            }
+            return offers;
+        }
         @Override public void setRecipes(MerchantRecipeList recipes){offers=recipes;}
         @Override public void useRecipe(MerchantRecipe recipe){recipe.incrementToolUses();playSound(SoundEvents.ENTITY_VILLAGER_YES,.8f,1);}
         @Override public void onLivingUpdate(){super.onLivingUpdate();if(!world.isRemote&&getCustomer()!=null&&(!getCustomer().isEntityAlive()||getDistanceSq(getCustomer())>64))setCustomer(null);}
-        @Override public net.minecraft.util.text.ITextComponent getDisplayName(){return new net.minecraft.util.text.TextComponentTranslation(dealer?"entity.drinkcraft.dealer.name":"entity.drinkcraft.collector.name");}
+        @Override public net.minecraft.util.text.ITextComponent getDisplayName(){return new net.minecraft.util.text.TextComponentTranslation("entity.drinkcraft."+role.name().toLowerCase(java.util.Locale.ROOT)+".name");}
     }
-    public static class Collector extends Trader {public Collector(World w){super(w,false);}}
-    public static class Dealer extends Trader {public Dealer(World w){super(w,true);}}
+    public static class Collector extends Trader {public Collector(World w){super(w,Role.COLLECTOR);}}
+    public static class Dealer extends Trader {public Dealer(World w){super(w,Role.DEALER);}}
+    public static class Bartender extends Trader {public Bartender(World w){super(w,Role.BARTENDER);}}
     private StreetMobs(){}
 }

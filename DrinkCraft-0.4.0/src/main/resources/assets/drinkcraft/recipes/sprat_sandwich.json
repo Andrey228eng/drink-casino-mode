@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "minecraft:cooked_fish",
+      "data": 0
+    },
+    {
+      "item": "drinkcraft:cucumber"
+    }
+  ],
+  "result": {
+    "item": "drinkcraft:sprat_sandwich",
+    "count": 1
+  }
+}

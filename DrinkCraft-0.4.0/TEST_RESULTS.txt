@@ -1,9 +1,9 @@
-DrinkCraft & Casino 0.7.0 — grand interactive casino
+DrinkCraft & Casino 0.8.0 — snacks, bartender and two-way casino currency exchange
 Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
 PASS — all Java source files compiled with JDK 8 and mapped Forge API.
-PASS — CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck, GearRulesCheck, VillageRecipesCheck, PartyRulesCheck.
-PASS — CasinoLayoutCheck: four-chunk bounds, population mask, signed coordinates, all nine actual station positions and adjacent wings, cash desk and dealer, unobstructed center aisle, illuminated sign bounds.
-PASS — CasinoStateCheck: NBT save/load roundtrip preserves partial/ready and terminal generation states; no reactivation after completion/rejection.
-PASS — validate_assets.py: all existing assets and new 16 furniture blockstate variants, models, textures and localizations.
+PASS — CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck, GearRulesCheck, VillageRecipesCheck, PartyRulesCheck (1,200/1,200 casino candidates, previous gate 590/1,200).
+PASS — CasinoLayoutCheck and CasinoStateCheck: bar-counter/bartender coordinates do not overlap gameplay blocks, and worldgen state and footprint tests pass.
+PASS — SnackTradeRulesCheck: eight food stats and prices, two bowl meals, sixteen drink offers, eight ore types, four additional mined-product offers; each direct resource buyback pays fewer chips than the cost of the same item.
+PASS — validate_assets.py: prior assets and all new original item sprites, crop stages, nine static recipes, bartender skin, sales counter models and translations.
 PASS — final JAR packaged and remapped MCP->SRG with SpecialSource, ZIP integrity, exact resources, Java 8 bytecode and version checked.
-NOT TESTED — full Gradle build, client/server startup, live rendering, GUI clicks in a live world, natural terrain generation, merchant spawning and multiplayer. New structures require four freshly populated chunks loaded simultaneously; no old casino regeneration. Larger terrain footprint may reduce actual frequency.
+NOT TESTED — full Gradle build, client/server startup, live rendering, crop growth, recipes/containers in-game, trading GUI and inventory transfer, natural terrain generation, merchant spawning and multiplayer. A direct mapped-API bootstrap probe could not start without the Forge launch environment; these tests are static/logic tests, not live gameplay. Existing casinos are not rebuilt and only newly generated ones automatically include bartender/counter.

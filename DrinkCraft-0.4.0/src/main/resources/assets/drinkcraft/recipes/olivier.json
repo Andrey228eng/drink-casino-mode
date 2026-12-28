@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:baked_potato"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "drinkcraft:sausage"
+    },
+    {
+      "item": "drinkcraft:pickled_cucumber"
+    }
+  ],
+  "result": {
+    "item": "drinkcraft:olivier",
+    "count": 1
+  }
+}

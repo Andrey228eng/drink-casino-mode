@@ -1,0 +1,6 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "drinkcraft:blocks/cucumber_crop_1"
+  }
+}

@@ -24,13 +24,14 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 /** All effects are client-only, time-bounded and reset on disconnect or death. */
 public final class PartyClient {
     private static final ResourceLocation BUTTERFLY=StreetMobs.id("textures/entity/dream_butterfly.png");
-    private static final ResourceLocation DRUNK=StreetMobs.id("textures/entity/drunk.png"),SQUIRREL=StreetMobs.id("textures/entity/squirrel.png"),COLLECTOR=StreetMobs.id("textures/entity/collector.png"),DEALER=StreetMobs.id("textures/entity/dealer.png");
+    private static final ResourceLocation DRUNK=StreetMobs.id("textures/entity/drunk.png"),SQUIRREL=StreetMobs.id("textures/entity/squirrel.png"),COLLECTOR=StreetMobs.id("textures/entity/collector.png"),DEALER=StreetMobs.id("textures/entity/dealer.png"),BARTENDER=StreetMobs.id("textures/entity/bartender.png");
     private int neonTicks,neonColor,butterflyTicks,smokeTicks;private EnumHand smokeHand;private World world;
     static void registerRenderers(){
         RenderingRegistry.registerEntityRenderingHandler(StreetMobs.Drunk.class,manager->new RenderZombie(manager){@Override protected ResourceLocation getEntityTexture(EntityZombie e){return DRUNK;}});
         RenderingRegistry.registerEntityRenderingHandler(StreetMobs.Squirrel.class,manager->new RenderLiving<StreetMobs.Squirrel>(manager,new SquirrelModel(),.25f){@Override protected ResourceLocation getEntityTexture(StreetMobs.Squirrel e){return SQUIRREL;}});
         RenderingRegistry.registerEntityRenderingHandler(StreetMobs.Collector.class,manager->new RenderVillager(manager){@Override protected ResourceLocation getEntityTexture(EntityVillager e){return COLLECTOR;}});
         RenderingRegistry.registerEntityRenderingHandler(StreetMobs.Dealer.class,manager->new RenderVillager(manager){@Override protected ResourceLocation getEntityTexture(EntityVillager e){return DEALER;}});
+        RenderingRegistry.registerEntityRenderingHandler(StreetMobs.Bartender.class,manager->new RenderVillager(manager){@Override protected ResourceLocation getEntityTexture(EntityVillager e){return BARTENDER;}});
     }
     void receive(int type,int strength){Minecraft mc=Minecraft.getMinecraft();if(mc.world==null||mc.player==null||!mc.player.isEntityAlive())return;if(world!=mc.world){neonTicks=butterflyTicks=smokeTicks=0;}world=mc.world;
         if(type>=IntoxicationRules.NEON_VIOLET&&type<=IntoxicationRules.NEON_RED){neonColor=type-IntoxicationRules.NEON_VIOLET;neonTicks=20*Math.max(1,Math.min(60,strength));}
