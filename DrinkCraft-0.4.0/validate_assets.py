@@ -79,3 +79,7 @@ for locale in ('ru_ru','en_us'):
  lang=(root/f'lang/{locale}.lang').read_text();assert all(f'entity.drinkcraft.{n}.name=' in lang for n in ('drunk','squirrel','collector','dealer'));assert 'item.drinkcraft.casino_chip.name=' in lang
 assert (root/'textures/models/armor/flat_cap.png').exists()
 print('OK: new items, eight crop stages, three distinct roll recipes, trash bins, cap and five original creature textures.')
+
+with Image.open(root/"textures/models/armor/gas_mask.png") as im:assert im.size==(128,64) and im.mode=="RGBA" and im.getbbox()
+assert "item.drinkcraft.alchemist_mask.name=Противогаз" in (root/"lang/ru_ru.lang").read_text()
+print("OK: original respirator icon and 128x64 armor texture; legacy ID preserved.")

@@ -63,4 +63,24 @@ public final class PartyClient {
     static class FlatCap extends ModelBiped {
         FlatCap(){super(0,0,64,64);bipedHead=new ModelRenderer(this,0,0);bipedHead.addBox(-4.5f,-8.6f,-4.5f,9,3,9,.05f);ModelRenderer crown=new ModelRenderer(this,0,14);crown.addBox(-4,-9.6f,-3.5f,8,2,8);bipedHead.addChild(crown);ModelRenderer visor=new ModelRenderer(this,0,26);visor.addBox(-4,-6.8f,-6.3f,8,1,4);bipedHead.addChild(visor);ModelRenderer button=new ModelRenderer(this,0,36);button.addBox(-.5f,-10.0f,0,1,1,1);bipedHead.addChild(button);bipedHeadwear=new ModelRenderer(this,0,0);}
     }
+    private static GasMask mask;
+    static ModelBiped maskModel(ModelBiped original){if(mask==null)mask=new GasMask();mask.setModelAttributes(original);mask.setVisible(false);mask.bipedHead.showModel=true;return mask;}
+    /** Original full-face respirator, broad visor, rubber straps and twin cartridges. */
+    static class GasMask extends ModelBiped {
+        GasMask(){super(0,0,128,64);bipedHead=new ModelRenderer(this,0,0);bipedHeadwear=new ModelRenderer(this,0,0);
+            part(bipedHead,0,0,-4.5f,-5.7f,-4.5f,9,2,9);
+            part(bipedHead,0,14,-4,-8.1f,-5.4f,8,7,2);
+            part(bipedHead,31,14,-3.5f,-7.4f,-5.95f,7,4,1);
+            part(bipedHead,55,14,-2,-3.7f,-6.6f,4,4,2);
+            part(bipedHead,71,14,-1,-2.5f,-7.1f,2,2,1);
+            for(int side:new int[]{-1,1}){
+                ModelRenderer filter=new ModelRenderer(this,0,30);filter.setRotationPoint(side*3.8f,-2.8f,-5.6f);filter.rotateAngleY=side*0.32f;
+                filter.addBox(-2,-2,-1.7f,4,4,2);part(filter,15,30,-1.5f,-1.5f,-2.5f,3,3,1);
+                part(filter,26,30,-2,-1.5f,-2.1f,4,3,1);part(filter,40,30,-1.5f,-2,-2.1f,3,4,1);
+                bipedHead.addChild(filter);
+            }
+        }
+        private void part(ModelRenderer parent,int u,int v,float x,float y,float z,int w,int h,int d){ModelRenderer p=new ModelRenderer(this,u,v);p.addBox(x,y,z,w,h,d);parent.addChild(p);}
+    }
+
 }

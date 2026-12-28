@@ -22,7 +22,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 
 @Mod(modid=DrinkCraft.ID,name="DrinkCraft & Casino",version=DrinkCraft.VERSION, acceptedMinecraftVersions="[1.12.2]", dependencies="required-after:forge@[14.23.5.2860,)")
 public class DrinkCraft {
-    public static final String ID="drinkcraft", VERSION="0.6.0";
+    public static final String ID="drinkcraft", VERSION="0.6.1";
     @Mod.Instance(ID) public static DrinkCraft INSTANCE;
     @SidedProxy(clientSide="ru.drinkcraft.ClientProxy",serverSide="ru.drinkcraft.CommonProxy") public static CommonProxy PROXY;
     public static final CreativeTabs TAB=new CreativeTabs(ID) { @Override public ItemStack getTabIconItem(){return new ItemStack(DRINK,1,1);} };

@@ -44,7 +44,7 @@ public final class Equipment {
     public static final Item MASK=setup(new GearArmor(ALCHEMY,EntityEquipmentSlot.HEAD,2),"alchemist_mask");
     public static final Item STAFF=setup(new Relic(2),"wind_staff");
     public static final Item[] ALL={LANTERN,BAG,PICKAXE,SWORD,MASTER_BAG,HELMET,CHEST,LEGS,BOOTS,AXE,RUNNER,LENS,MASK,STAFF};
-    public static final String[] NAMES={"Фонарь странника","Рюкзак старателя","Янтарная кирка","Клинок тумана","Рюкзак мастера","Комплект дворовой легенды (4 части)","Топор бондаря","Сандалии скорохода","Линза миражей","Маска алхимика","Посох ветра"};
+    public static final String[] NAMES={"Фонарь странника","Рюкзак старателя","Янтарная кирка","Клинок тумана","Рюкзак мастера","Комплект дворовой легенды (4 части)","Топор бондаря","Сандалии скорохода","Линза миражей","Противогаз","Посох ветра"};
     public static final String[] ABILITIES={"ПКМ: ночное зрение 45 сек","18 дополнительных слотов, ПКМ","Быстрая добыча, +2 опыта с руды","Замедляет монстров; лечение 1 сердца","36 дополнительных слотов, ПКМ","24 брони; полный сет: огнестойкость","ПКМ: спешка II на 12 сек","Скорость +20%, −60% урона от падения","ПКМ: видение в игре, КД 15 сек","Периодически снимает тошноту","ПКМ: отталкивает враждебных мобов"};
     static Item setup(Item item,String name){return item.setRegistryName(DrinkCraft.ID,name).setUnlocalizedName(DrinkCraft.ID+"."+name).setCreativeTab(DrinkCraft.TAB);}
     public static ItemStack[] reward(int id){
@@ -102,8 +102,8 @@ public final class Equipment {
     static class GearArmor extends ItemArmor {
         private final int type;
         GearArmor(ArmorMaterial material,EntityEquipmentSlot slot,int type){super(material,0,slot);this.type=type;}
-        @SideOnly(Side.CLIENT) @Override public net.minecraft.client.model.ModelBiped getArmorModel(EntityLivingBase entity,ItemStack stack,EntityEquipmentSlot slot,net.minecraft.client.model.ModelBiped original){if(type!=0||slot!=EntityEquipmentSlot.HEAD)return original;return PartyClient.capModel(original);}
-        @Override public String getArmorTexture(ItemStack stack,net.minecraft.entity.Entity entity,EntityEquipmentSlot slot,String layer){return type==0&&slot==EntityEquipmentSlot.HEAD?"drinkcraft:textures/models/armor/flat_cap.png":null;}
+        @SideOnly(Side.CLIENT) @Override public net.minecraft.client.model.ModelBiped getArmorModel(EntityLivingBase entity,ItemStack stack,EntityEquipmentSlot slot,net.minecraft.client.model.ModelBiped original){if(slot!=EntityEquipmentSlot.HEAD)return original;if(type==0)return PartyClient.capModel(original);if(type==2)return PartyClient.maskModel(original);return original;}
+        @Override public String getArmorTexture(ItemStack stack,net.minecraft.entity.Entity entity,EntityEquipmentSlot slot,String layer){if(slot!=EntityEquipmentSlot.HEAD)return null;return type==0?"drinkcraft:textures/models/armor/flat_cap.png":type==2?"drinkcraft:textures/models/armor/gas_mask.png":null;}
         @Override public boolean getIsRepairable(ItemStack a,ItemStack b){return b.getItem()==Items.PRISMARINE_CRYSTALS||super.getIsRepairable(a,b);}
         @Override public com.google.common.collect.Multimap<String,net.minecraft.entity.ai.attributes.AttributeModifier> getItemAttributeModifiers(EntityEquipmentSlot slot){
             com.google.common.collect.Multimap<String,net.minecraft.entity.ai.attributes.AttributeModifier> m=super.getItemAttributeModifiers(slot);

@@ -124,3 +124,7 @@ atlas('alchemy', '#65537e','#372a50','#a88ec0',PURPLE)
 # Keep the achievement suit in its streetwear variant after asset regeneration.
 import runpy
 runpy.run_path(str(Path(__file__).with_name('generate_outfit_assets.py')))
+
+# Keep the original respirator icon/model texture when regenerating equipment.
+from generate_gasmask_assets import generate as generate_gas_mask
+generate_gas_mask()
