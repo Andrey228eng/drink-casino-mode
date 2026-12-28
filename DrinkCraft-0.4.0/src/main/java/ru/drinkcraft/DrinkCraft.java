@@ -22,7 +22,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 
 @Mod(modid=DrinkCraft.ID,name="DrinkCraft & Casino",version=DrinkCraft.VERSION, acceptedMinecraftVersions="[1.12.2]", dependencies="required-after:forge@[14.23.5.2860,)")
 public class DrinkCraft {
-    public static final String ID="drinkcraft", VERSION="0.4.0";
+    public static final String ID="drinkcraft", VERSION="0.5.0";
     @Mod.Instance(ID) public static DrinkCraft INSTANCE;
     @SidedProxy(clientSide="ru.drinkcraft.ClientProxy",serverSide="ru.drinkcraft.CommonProxy") public static CommonProxy PROXY;
     public static final CreativeTabs TAB=new CreativeTabs(ID) { @Override public ItemStack getTabIconItem(){return new ItemStack(DRINK,1,1);} };
@@ -39,6 +39,7 @@ public class DrinkCraft {
     @Mod.EventHandler public void preInit(FMLPreInitializationEvent event){
         GameRegistry.registerTileEntity(MachineTile.class,new ResourceLocation(ID,"machine"));
         GameRegistry.registerWorldGenerator(new Structures(),20);
+        VillageWorkshop.register();
         NetworkRegistry.INSTANCE.registerGuiHandler(this,new GuiHandler());
         MinecraftForge.EVENT_BUS.register(new PlayerEvents());
         MinecraftForge.EVENT_BUS.register(new Equipment());
@@ -46,6 +47,7 @@ public class DrinkCraft {
         PROXY.init();
     }
     @Mod.EventBusSubscriber(modid=ID) public static class Registration {
+        @SubscribeEvent public static void recipes(RegistryEvent.Register<net.minecraft.item.crafting.IRecipe> e){CocktailRecipes.register(e.getRegistry());}
         @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> e){for(Block b:MACHINES)e.getRegistry().register(b);for(Block b:CASINOS)e.getRegistry().register(b);}
         @SubscribeEvent public static void items(RegistryEvent.Register<Item> e){
             e.getRegistry().registerAll(DRINK,INGREDIENT,BOOK,TROPHY,REWARD);

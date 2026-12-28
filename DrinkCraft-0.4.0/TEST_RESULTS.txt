@@ -1,13 +1,10 @@
-DrinkCraft & Casino 0.4.0 — verification results
+DrinkCraft & Casino 0.5.0 — village/brewing/outfit branch verification
 Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
 
-PASS — all Java source files compiled with JDK 8 against the actual mapped Forge 1.12.2 API produced during the earlier successful ForgeGradle build.
-PASS — final JAR MCP-to-SRG remapping and ZIP integrity.
-PASS — CatalogCheck: all 80 drink entries and recipe dependencies.
-PASS — RouletteRulesCheck: 635 selections, payouts, bounds.
-PASS — IntoxicationRulesCheck: initial thresholds and repeat intervals.
-PASS — AchievementsCheck: 11 distinct legacy rewards and unlock conditions.
-PASS — GearRulesCheck: two backpack capacities; every hotbar position and slot; swap indexes 0–8 and invalid indexes; single-claim award guards; four free slots needed for complete armor set.
-PASS — validate_assets.py: all existing resources, 14 new item textures/models, 6 armour skin atlases, both language files, 8 sound assets.
-PASS — original equipment icon sheet inspected at enlarged size; Forge LayerArmorBase bytecode checked for namespaced armour material texture path.
-NOT TESTED — full Minecraft client gameplay/rendering, actual backpack item persistence and container synchronization, equip visuals, the abilities in a running world, multiplayer, extended exploit testing and interoperability with other mods. The JAR was compiled and reobfuscated directly using the previously generated ForgeGradle environment; no full Gradle invocation for this revision was run.
+PASS — compiled all Java sources using JDK 8 and mapped Forge 1.12.2 API.
+PASS — existing CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck and GearRulesCheck.
+PASS — VillageRecipesCheck: 80 zero-limit and 20 one-limit rolls; 25% additional treasury variant; combined house/basement bounding box in all four orientations; all 33 cocktails have unique unordered base/flavor/seal choices and non-cyclic parent dependencies. The vodka/blueberry/sugar example is available.
+PASS — validate_assets.py: drink/gear/armor resources, both locales, 16 remaining resource recipes; no JSON recipe outputs a brewing machine.
+PASS — original outfit item icons visually inspected; wearable textures contain separate transparent skin areas.
+PASS — checked Forge's 1.12.2 village weight list implementation: weights with villagePiecesLimit == 0 are discarded; positive limit 1 governs the shared component class.
+NOT TESTED — full Minecraft client/server startup and real-world generation, actual appearance and rotations in every village biome and chunk boundary, recipe book UI or live shapeless crafting, wearable armor in game, multiplayer. The generation gate is 80% guaranteed omission, not a promise of 20% actual placement; eligible villages may lack a valid lot. New village generation does not replace existing houses. Standalone Overworld cellars are removed; the cellar shell, trapdoor, ladder, spawner and loot require live in-game verification. No full Gradle build for this revision.

@@ -16,6 +16,6 @@ call gradlew.bat --no-daemon build
 if errorlevel 1 (
   echo Ошибка сборки. Скопируй вывод для диагностики.
 ) else (
-  echo Готово: build\libs\DrinkCraft-1.12.2-0.4.0.jar
+  echo Готово: build\libs\DrinkCraft-1.12.2-0.5.0.jar
 )
 pause

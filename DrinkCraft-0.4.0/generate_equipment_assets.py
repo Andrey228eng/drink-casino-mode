@@ -120,3 +120,7 @@ def atlas(name,base,shade,light,accent):
 atlas('legend',STEEL,NAVY,LIT,TEAL)
 atlas('travel',TAN,LEATHER,BRIGHT,GLOW)
 atlas('alchemy', '#65537e','#372a50','#a88ec0',PURPLE)
+
+# Keep the achievement suit in its streetwear variant after asset regeneration.
+import runpy
+runpy.run_path(str(Path(__file__).with_name('generate_outfit_assets.py')))
