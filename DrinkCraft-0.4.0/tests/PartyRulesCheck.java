@@ -2,8 +2,8 @@ import ru.drinkcraft.PartyRules;
 import ru.drinkcraft.WorldExtras;
 public class PartyRulesCheck {
     public static void main(String[] args){
-        if(PartyRules.squirrelChance(0)!=0||PartyRules.squirrelChance(50)!=0||PartyRules.squirrelChance(51)!=10||PartyRules.squirrelChance(100)!=50)throw new AssertionError("Squirrel threshold");
-        for(int i=1;i<=100;i++)if(PartyRules.squirrelChance(i)<PartyRules.squirrelChance(i-1))throw new AssertionError("Not monotonic");
+        if(PartyRules.squirrelChance(0)!=0||PartyRules.squirrelChance(50)!=0||PartyRules.squirrelChance(51)!=10||PartyRules.squirrelChance(100)!=100)throw new AssertionError("Squirrel threshold");
+        for(int i=1;i<=100;i++)if(i>50&&PartyRules.squirrelChance(i)<=PartyRules.squirrelChance(i-1))throw new AssertionError("Not monotonic");
         if(PartyRules.PACK_SIZE!=20||PartyRules.SMOKE_COOLDOWN!=100||PartyRules.rollSeconds(0)!=20||PartyRules.rollSeconds(1)!=30||PartyRules.rollSeconds(2)!=40)throw new AssertionError("smoke rules");
         if(PartyRules.dizzy(2,1200,0)||PartyRules.dizzy(3,599,0)||PartyRules.dizzy(3,600,1)||!PartyRules.dizzy(3,600,0))throw new AssertionError("dizziness");
         for(int i=1;i<PartyRules.EXCHANGE.length;i++)if(PartyRules.EXCHANGE[i]<=PartyRules.EXCHANGE[i-1])throw new AssertionError("exchange order");

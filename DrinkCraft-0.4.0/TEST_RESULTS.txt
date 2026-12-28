@@ -1,8 +1,10 @@
-DrinkCraft & Casino 0.6.0 — world, mobs, casino and visual effects
+DrinkCraft & Casino 0.6.1 — generation and intoxication balance, gas mask
 Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
 PASS — all Java source files compiled with JDK 8 and mapped Forge API.
-PASS — CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck, GearRulesCheck, VillageRecipesCheck.
-PASS — PartyRulesCheck: squirrel chance zero at <=50 and increasing from 10% at 51 to 50% at 100; 100 tick shared cooldown; 20/30/40s roll durations, habit gate, exchange and casino grid (193/400 candidates; at most one per region).
-PASS — validate_assets.py: original existing assets, all new JSON/models/textures, both localizations, eight crop stages, three distinct shapeless recipes, no machine crafting recipes.
-PASS — JAR packaged from Java 8 class files and exact resource tree; mapped via SpecialSource MCP->SRG, ZIP integrity checked.
-NOT TESTED — full Gradle build, dedicated server/client boot, actual rendering/hand animation and inversion, real-world structure placement, mob AI/damage, trading UI and chest loot in a live Minecraft world. Live verification with Forge 1.12.2 is required before use in an important save; see README_RU.md test steps. Casino frequency is the 50% grid candidate gate, not a guaranteed placement; terrain can lower real frequency. Old generated structures and unpacked chests are not migrated.
+PASS — CatalogCheck, RouletteRulesCheck, AchievementsCheck and GearRulesCheck.
+PASS — VillageRecipesCheck: exactly 75/100 eligible village rolls, 50/100 basement rolls, 25/100 vault rolls; rotated boxes for both depths; shared one-house maximum and 33 cocktail recipes.
+PASS — IntoxicationRulesCheck: strict >85 blindness threshold, 240-tick effect and guarded renewal, 1 point/100 ticks decay, nonnegative scale, previous hallucination intervals.
+PASS — PartyRulesCheck: squirrel chance strictly increases above 50%, 10% at 51%, 100% at 100%; cooldown, rolls, economy and casino candidates unchanged.
+PASS — validate_assets.py: existing models, item icon and 128x64 respirator texture, localization, all new and original resources.
+PASS — final JAR packaged and remapped MCP->SRG with SpecialSource, ZIP integrity, exact resources, Java 8 bytecode and version checked.
+NOT TESTED — full Gradle build, client/server startup or live rendering, effect durations in game, real village generation/terrain, mob spawning. Real house frequency can be less than the 75% gate due to eligible village lot availability; old structures are not regenerated. Blindness stops renewing at <=85%, remaining effect expires normally.

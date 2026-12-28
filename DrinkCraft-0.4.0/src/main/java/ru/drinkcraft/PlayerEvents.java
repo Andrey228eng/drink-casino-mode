@@ -38,11 +38,19 @@ public class PlayerEvents {
         if(d.id==23){p.addPotionEffect(new PotionEffect(MobEffects.JUMP_BOOST,160,1));p.addPotionEffect(new PotionEffect(MobEffects.GLOWING,160,0));}
         if(d.id==30){joke(p,1);}
         if(d.id==31){p.addPotionEffect(new PotionEffect(MobEffects.NAUSEA,160,0));p.addPotionEffect(new PotionEffect(MobEffects.SPEED,160,2));if(!p.isRiding()){double ox=p.posX,oy=p.posY,oz=p.posZ;for(int tries=0;tries<6;tries++){double x=ox+(p.getRNG().nextDouble()-.5)*8,z=oz+(p.getRNG().nextDouble()-.5)*8;if(!p.world.isBlockLoaded(new net.minecraft.util.math.BlockPos(x,oy,z)))continue;if(p.attemptTeleport(x,oy,z)){p.world.playSound(null,p.getPosition(),SoundEvents.ENTITY_ENDERMEN_TELEPORT,SoundCategory.PLAYERS,.6f,1.1f);break;}}}}
-        // Guaranteed initial cues, not dependent on a rare random roll. No full-screen blindness.
+        // Guaranteed initial cues, not dependent on a rare random roll.
         if(!specialVision&&IntoxicationRules.firstVision(before,after))vision(p,IntoxicationRules.visionType(p.getRNG().nextInt()),true);
         else if(!specialVision&&IntoxicationRules.firstJoke(before,after)){hiccup(p);n.setInteger("fxCooldown",4);}
         if(after>=100){p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS,100,2));msg(p,"§cПерсонаж едва держится на ногах!");}
+        applyBlindness(p,drunk(p));
         Achievements.check(p);p.sendStatusMessage(new TextComponentString("§eОпьянение: "+drunk(p)+"%"),true);
+    }
+    /** Vanilla 12-second blindness, refreshed only above 85%; it expires naturally
+     * on sobering, without deleting another mod or potion's blindness. */
+    private static void applyBlindness(EntityPlayer p,int level){
+        if(p.world.isRemote||p.isSpectator()||!IntoxicationRules.blind(level))return;
+        PotionEffect old=p.getActivePotionEffect(MobEffects.BLINDNESS);
+        if(IntoxicationRules.renewBlind(level,old==null?0:old.getDuration(),old==null?0:old.getAmplifier()))p.addPotionEffect(new PotionEffect(MobEffects.BLINDNESS,IntoxicationRules.BLIND_TICKS,0));
     }
     private static void vomit(EntityPlayer p){p.addPotionEffect(new PotionEffect(MobEffects.NAUSEA,120,0));p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS,80,1));p.getFoodStats().setFoodLevel(Math.max(0,p.getFoodStats().getFoodLevel()-2));ModSounds.world(p,2,.75f);if(p.world instanceof WorldServer)((WorldServer)p.world).spawnParticle(EnumParticleTypes.SLIME,p.posX,p.posY+1.3,p.posZ,30,.5,.2,.5,.09);msg(p,"§aОй! Персонажа стошнило.");}
     static boolean hasBook(EntityPlayer p){for(ItemStack s:p.inventory.mainInventory)if(s.getItem()==DrinkCraft.BOOK)return true;return p.getHeldItemOffhand().getItem()==DrinkCraft.BOOK;}
@@ -59,7 +67,8 @@ public class PlayerEvents {
     @SubscribeEvent public void protectBook(PlayerDropsEvent e){if(e.getEntityPlayer().world.isRemote)return;Iterator<EntityItem> drops=e.getDrops().iterator();while(drops.hasNext()){EntityItem item=drops.next();if(item.getItem().getItem()==DrinkCraft.BOOK){drops.remove();data(e.getEntityPlayer()).setBoolean("bookPending",true);}}}
     @SubscribeEvent public void clone(PlayerEvent.Clone e){NBTTagCompound previous=data(e.getOriginal());NBTTagCompound current=data(e.getEntityPlayer());current.merge(previous.copy());if(e.isWasDeath()){current.setInteger("drunk",0);current.setInteger("fxCooldown",0);current.setInteger("retchCooldown",0);current.setInteger("drySeconds",0);current.setInteger("smokeCooldown",0);}}
     @SubscribeEvent public void tick(TickEvent.PlayerTickEvent e){if(e.phase!=TickEvent.Phase.END||e.player.world.isRemote)return;EntityPlayer p=e.player;NBTTagCompound n=data(p);if(n.getInteger("smokeCooldown")>0)n.setInteger("smokeCooldown",n.getInteger("smokeCooldown")-1);if(p.ticksExisted%20!=0||!p.isEntityAlive())return;if(n.getBoolean("bookPending"))ensureBook(p);int v=drunk(p);int cooldown=Math.max(0,n.getInteger("fxCooldown")-1);n.setInteger("fxCooldown",cooldown);n.setInteger("retchCooldown",Math.max(0,n.getInteger("retchCooldown")-1));
-        if(v>0){if(p.ticksExisted%100==0){n.setInteger("drunk",Math.max(0,v-3));p.sendStatusMessage(new TextComponentString("§eОпьянение: "+drunk(p)+"%"),true);}if(v>=60)p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS,45,0));}
+        if(v>0){if(p.ticksExisted%IntoxicationRules.DECAY_INTERVAL_TICKS==0){v=IntoxicationRules.decay(v);n.setInteger("drunk",v);p.sendStatusMessage(new TextComponentString("§eОпьянение: "+v+"%"),true);}if(v>=60)p.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS,45,0));}
+        applyBlindness(p,v);
         if(v>=IntoxicationRules.COMEDY_LEVEL&&cooldown==0){int phase=n.getInteger("fxPhase");n.setInteger("fxPhase",(phase+1)%12);if(v>=IntoxicationRules.VISION_LEVEL&&(phase%2==0||!n.getBoolean("hallucinated")))vision(p,IntoxicationRules.visionType(p.getRNG().nextInt()),true);else{joke(p,Math.floorMod(phase,3));n.setInteger("fxCooldown",IntoxicationRules.interval(v,p.getRNG().nextInt()));}}
         // These counters advance only while the player is alive and online.
         if(!p.isSpectator()&&!p.capabilities.isCreativeMode){
