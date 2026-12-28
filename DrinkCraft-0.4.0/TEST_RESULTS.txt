@@ -1,10 +1,9 @@
-DrinkCraft & Casino 0.6.1 — generation and intoxication balance, gas mask
+DrinkCraft & Casino 0.7.0 — grand interactive casino
 Target: Minecraft 1.12.2, Forge 14.23.5.2860, Java 8.
 PASS — all Java source files compiled with JDK 8 and mapped Forge API.
-PASS — CatalogCheck, RouletteRulesCheck, AchievementsCheck and GearRulesCheck.
-PASS — VillageRecipesCheck: exactly 75/100 eligible village rolls, 50/100 basement rolls, 25/100 vault rolls; rotated boxes for both depths; shared one-house maximum and 33 cocktail recipes.
-PASS — IntoxicationRulesCheck: strict >85 blindness threshold, 240-tick effect and guarded renewal, 1 point/100 ticks decay, nonnegative scale, previous hallucination intervals.
-PASS — PartyRulesCheck: squirrel chance strictly increases above 50%, 10% at 51%, 100% at 100%; cooldown, rolls, economy and casino candidates unchanged.
-PASS — validate_assets.py: existing models, item icon and 128x64 respirator texture, localization, all new and original resources.
+PASS — CatalogCheck, RouletteRulesCheck, IntoxicationRulesCheck, AchievementsCheck, GearRulesCheck, VillageRecipesCheck, PartyRulesCheck.
+PASS — CasinoLayoutCheck: four-chunk bounds, population mask, signed coordinates, all nine actual station positions and adjacent wings, cash desk and dealer, unobstructed center aisle, illuminated sign bounds.
+PASS — CasinoStateCheck: NBT save/load roundtrip preserves partial/ready and terminal generation states; no reactivation after completion/rejection.
+PASS — validate_assets.py: all existing assets and new 16 furniture blockstate variants, models, textures and localizations.
 PASS — final JAR packaged and remapped MCP->SRG with SpecialSource, ZIP integrity, exact resources, Java 8 bytecode and version checked.
-NOT TESTED — full Gradle build, client/server startup or live rendering, effect durations in game, real village generation/terrain, mob spawning. Real house frequency can be less than the 75% gate due to eligible village lot availability; old structures are not regenerated. Blindness stops renewing at <=85%, remaining effect expires normally.
+NOT TESTED — full Gradle build, client/server startup, live rendering, GUI clicks in a live world, natural terrain generation, merchant spawning and multiplayer. New structures require four freshly populated chunks loaded simultaneously; no old casino regeneration. Larger terrain footprint may reduce actual frequency.

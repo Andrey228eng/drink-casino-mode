@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "mode=table,target=north": {
+      "model": "drinkcraft:casino_furniture_table",
+      "y": 0
+    },
+    "mode=table,target=east": {
+      "model": "drinkcraft:casino_furniture_table",
+      "y": 90
+    },
+    "mode=table,target=south": {
+      "model": "drinkcraft:casino_furniture_table",
+      "y": 180
+    },
+    "mode=table,target=west": {
+      "model": "drinkcraft:casino_furniture_table",
+      "y": 270
+    },
+    "mode=bar,target=north": {
+      "model": "drinkcraft:casino_furniture_bar",
+      "y": 0
+    },
+    "mode=bar,target=east": {
+      "model": "drinkcraft:casino_furniture_bar",
+      "y": 90
+    },
+    "mode=bar,target=south": {
+      "model": "drinkcraft:casino_furniture_bar",
+      "y": 180
+    },
+    "mode=bar,target=west": {
+      "model": "drinkcraft:casino_furniture_bar",
+      "y": 270
+    },
+    "mode=cash,target=north": {
+      "model": "drinkcraft:casino_furniture_cash",
+      "y": 0
+    },
+    "mode=cash,target=east": {
+      "model": "drinkcraft:casino_furniture_cash",
+      "y": 90
+    },
+    "mode=cash,target=south": {
+      "model": "drinkcraft:casino_furniture_cash",
+      "y": 180
+    },
+    "mode=cash,target=west": {
+      "model": "drinkcraft:casino_furniture_cash",
+      "y": 270
+    },
+    "mode=wheel,target=north": {
+      "model": "drinkcraft:casino_furniture_wheel",
+      "y": 0
+    },
+    "mode=wheel,target=east": {
+      "model": "drinkcraft:casino_furniture_wheel",
+      "y": 90
+    },
+    "mode=wheel,target=south": {
+      "model": "drinkcraft:casino_furniture_wheel",
+      "y": 180
+    },
+    "mode=wheel,target=west": {
+      "model": "drinkcraft:casino_furniture_wheel",
+      "y": 270
+    }
+  }
+}

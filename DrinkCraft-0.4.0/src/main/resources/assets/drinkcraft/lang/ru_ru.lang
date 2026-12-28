@@ -157,3 +157,5 @@ entity.drinkcraft.drunk.name=Алкаш
 entity.drinkcraft.squirrel.name=Белка
 entity.drinkcraft.collector.name=Сборщик мусора
 entity.drinkcraft.dealer.name=Крупье
+tile.drinkcraft.casino_furniture.name=Секция игрового стола
+message.drinkcraft.cashier_closed=Касса закрыта: крупье отсутствует.
