@@ -1,0 +1,43 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "wood": "drinkcraft:blocks/casino_wood",
+    "gold": "drinkcraft:blocks/casino_gold",
+    "wheel": "drinkcraft:blocks/casino_wheel_front",
+    "particle": "drinkcraft:blocks/casino_wood"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wheel"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

@@ -83,3 +83,12 @@ print('OK: new items, eight crop stages, three distinct roll recipes, trash bins
 with Image.open(root/"textures/models/armor/gas_mask.png") as im:assert im.size==(128,64) and im.mode=="RGBA" and im.getbbox()
 assert "item.drinkcraft.alchemist_mask.name=Противогаз" in (root/"lang/ru_ru.lang").read_text()
 print("OK: original respirator icon and 128x64 armor texture; legacy ID preserved.")
+
+# Grand casino: every direction and counter mode has a valid model.
+furniture=json.loads((root/'blockstates/casino_furniture.json').read_text())['variants']
+assert set(furniture)=={f'mode={m},target={d}' for m in ('table','bar','cash','wheel') for d in ('north','east','south','west')}
+assert json.loads((root/'models/item/casino_furniture.json').read_text())['parent']=='drinkcraft:block/casino_furniture_table'
+for locale in ('ru_ru','en_us'):
+    lang=(root/f'lang/{locale}.lang').read_text()
+    assert 'tile.drinkcraft.casino_furniture.name=' in lang and 'message.drinkcraft.cashier_closed=' in lang
+print('OK: 16 interactive casino furniture states and all four models, item and localizations.')

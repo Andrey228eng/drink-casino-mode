@@ -22,7 +22,7 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 
 @Mod(modid=DrinkCraft.ID,name="DrinkCraft & Casino",version=DrinkCraft.VERSION, acceptedMinecraftVersions="[1.12.2]", dependencies="required-after:forge@[14.23.5.2860,)")
 public class DrinkCraft {
-    public static final String ID="drinkcraft", VERSION="0.6.1";
+    public static final String ID="drinkcraft", VERSION="0.7.0";
     @Mod.Instance(ID) public static DrinkCraft INSTANCE;
     @SidedProxy(clientSide="ru.drinkcraft.ClientProxy",serverSide="ru.drinkcraft.CommonProxy") public static CommonProxy PROXY;
     public static final CreativeTabs TAB=new CreativeTabs(ID) { @Override public ItemStack getTabIconItem(){return new ItemStack(DRINK,1,1);} };
@@ -35,6 +35,7 @@ public class DrinkCraft {
     public static final String[] GAMES={"slots","roulette","blackjack","wheel"};
     public static final MachineBlock[] MACHINES=new MachineBlock[4];
     public static final CasinoBlock[] CASINOS=new CasinoBlock[4];
+    public static final CasinoFurniture CASINO_FURNITURE=new CasinoFurniture();
     static {for(int i=0;i<4;i++){MACHINES[i]=new MachineBlock(i); CASINOS[i]=new CasinoBlock(i);}}
     @Mod.EventHandler public void preInit(FMLPreInitializationEvent event){
         GameRegistry.registerTileEntity(MachineTile.class,new ResourceLocation(ID,"machine"));
@@ -44,6 +45,7 @@ public class DrinkCraft {
         WorldExtras extras=new WorldExtras();
         GameRegistry.registerWorldGenerator(extras,21);
         MinecraftForge.EVENT_BUS.register(extras);
+        MinecraftForge.EVENT_BUS.register(new CasinoWorldgen());
         NetworkRegistry.INSTANCE.registerGuiHandler(this,new GuiHandler());
         MinecraftForge.EVENT_BUS.register(new PlayerEvents());
         MinecraftForge.EVENT_BUS.register(new Equipment());
@@ -53,7 +55,7 @@ public class DrinkCraft {
     @Mod.EventBusSubscriber(modid=ID) public static class Registration {
         @SubscribeEvent public static void entities(RegistryEvent.Register<net.minecraftforge.fml.common.registry.EntityEntry> e){StreetMobs.register(e.getRegistry());}
         @SubscribeEvent public static void recipes(RegistryEvent.Register<net.minecraft.item.crafting.IRecipe> e){CocktailRecipes.register(e.getRegistry());}
-        @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> e){for(Block b:MACHINES)e.getRegistry().register(b);for(Block b:CASINOS)e.getRegistry().register(b);e.getRegistry().registerAll(PartyItems.BUSH,PartyItems.BIN);}
+        @SubscribeEvent public static void blocks(RegistryEvent.Register<Block> e){for(Block b:MACHINES)e.getRegistry().register(b);for(Block b:CASINOS)e.getRegistry().register(b);e.getRegistry().registerAll(PartyItems.BUSH,PartyItems.BIN,CASINO_FURNITURE);}
         @SubscribeEvent public static void items(RegistryEvent.Register<Item> e){
             e.getRegistry().registerAll(DRINK,INGREDIENT,BOOK,TROPHY,REWARD);
             e.getRegistry().registerAll(Equipment.ALL);
@@ -61,6 +63,7 @@ public class DrinkCraft {
             e.getRegistry().register(new ItemBlock(PartyItems.BIN).setRegistryName(PartyItems.BIN.getRegistryName()));
             for(Block b:MACHINES)e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
             for(Block b:CASINOS)e.getRegistry().register(new ItemBlock(b).setRegistryName(b.getRegistryName()));
+            e.getRegistry().register(new ItemBlock(CASINO_FURNITURE).setRegistryName(CASINO_FURNITURE.getRegistryName()));
         }
     }
     static class IngredientItem extends Item {

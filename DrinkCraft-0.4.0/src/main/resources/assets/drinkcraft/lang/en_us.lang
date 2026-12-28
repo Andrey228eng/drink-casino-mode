@@ -157,3 +157,5 @@ entity.drinkcraft.drunk.name=Drunk
 entity.drinkcraft.squirrel.name=Squirrel
 entity.drinkcraft.collector.name=Scrap collector
 entity.drinkcraft.dealer.name=Dealer
+tile.drinkcraft.casino_furniture.name=Casino counter section
+message.drinkcraft.cashier_closed=Cashier closed: the dealer is missing.
